@@ -155,9 +155,10 @@ let ac=null,on=false;try{on=localStorage.getItem('ton')==='1'}catch(e){}
 const tone=(f,t,d,v=.12,type='sine',to=f)=>{if(!on||!ac)return;const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime+t;o.type=type;o.frequency.setValueAtTime(f,n);o.frequency.exponentialRampToValueAtTime(to,n+d);g.gain.setValueAtTime(0,n);g.gain.linearRampToValueAtTime(v,n+.012);g.gain.exponentialRampToValueAtTime(.0008,n+d);o.connect(g).connect(ac.destination);o.start(n);o.stop(n+d+.02)};
 const hiss=(t,d,f,v=.16)=>{if(!on||!ac)return;const b=ac.createBuffer(1,ac.sampleRate*d,ac.sampleRate),c=b.getChannelData(0);for(let i=0;i<c.length;i++)c[i]=(Math.random()*2-1)*(1-i/c.length)**2;const s=ac.createBufferSource(),l=ac.createBiquadFilter(),g=ac.createGain();l.type='lowpass';l.frequency.value=f;g.gain.value=v*2;s.buffer=b;s.connect(l).connect(g).connect(ac.destination);s.start(ac.currentTime+t)};
 const SND={trill:()=>{for(let i=0;i<6;i++)tone(620+i*45,i*.055,.05,.09,'triangle',820+i*45)},kicher:()=>{for(let i=0;i<4;i++)tone(900-i*40,i*.1,.08,.09,'triangle',1250-i*40)},dig:()=>{for(let i=0;i<3;i++)hiss(i*.17,.14,700,.2)},platsch:()=>{hiss(0,.25,1100,.3);tone(240,0,.18,.12,'sine',90)},fertig:()=>[523,659,784,1047].forEach((f,i)=>tone(f,i*.09,.3,.1,'triangle'))};
-const sound=v=>{on=v;try{localStorage.setItem('ton',v?'1':'0')}catch(e){}if(v){ac??=new(window.AudioContext||window.webkitAudioContext)();ac.resume();SND.trill()}};
-addEventListener('pointerdown',()=>{if(on){ac??=new(window.AudioContext||window.webkitAudioContext)();ac.resume()}},{passive:true});
-const play=n=>{if(on&&ac)try{SND[n]()}catch(e){}};
+const sound=v=>{on=v;try{localStorage.setItem('ton',v?'1':'0')}catch(e){}if(v){ac=Klang.ctx();SND.trill()}};
+addEventListener('pointerdown',()=>{if(on){ac=Klang.ctx()}},{passive:true});
+const VOL={trill:.6,kicher:.5,dig:.55,platsch:.6};
+const play=n=>{if(on&&ac)try{if(!VOL[n]||!Klang.play(n,VOL[n]))SND[n]()}catch(e){}};
 // ---------- Szene ----------
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,rnd=(i,n)=>((Math.sin(i*127.1+n*311.7)*43758.5)%1+1)%1,NS='http://www.w3.org/2000/svg';
 const box=document.createElement('div');box.className='scene';

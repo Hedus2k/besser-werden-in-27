@@ -138,7 +138,7 @@ const A={
 tick(x,b,u){const s=x.tick,p=period(s[0],ago(S.back)),k=s+'|'+p,was=J(u).pts1,had=u.ticks[k];run(async()=>{if(had){ok(await db.from('ticks').delete().eq('member',u.id).eq('slot',s).eq('period',p));delete u.ticks[k]}else{ok(await db.from('ticks').insert({slot:s,period:p}));u.ticks[k]=1}S.days=ok(await db.rpc('point_days'))||{};S.users.forEach(z=>z.J=null);const now=J(u).pts1;if(now>was&&S.tab==='heute'){Spiel.gain(now);toast(now>=231?'Er ist drin!':Math.floor(now/3)>Math.floor(was/3)?'Quest geschafft: '+Spiel.Q[Math.floor(now/3)-1].t:'Weiter so! Noch '+pl(3-now%3,'Punkt','Punkte')+' bis zur geschafften Quest.')}else Spiel.set(now)})},
 tab(x){go(x.tab);if(['gruppe','rezepte','training','waschbaer'].includes(x.tab))run(load)},
 out(){run(async()=>{ok(await db.auth.signOut({scope:'local'}));leave();Object.assign(S,{me:null,users:[],ideas:[],own:[],recipes:[],marks:[],shop:[],inv:[],looks:[],days:{},tab:'heute'});jl=null;mode='in';sub='punkte'})},
-mode(x){mail=$('mail').value;mode=x.mode;msg='';draw()},back(){S.back=S.back?0:1;msg='';draw()},sub(x){sub=x.sub;draft=od=null;msg='';draw()},toown(){go('ziele',()=>sub='eigene')},
+mode(x){mail=$('mail').value;mode=x.mode;if(mode==='up')Klang.load();msg='';draw()},back(){S.back=S.back?0:1;msg='';draw()},sub(x){sub=x.sub;draft=od=null;msg='';draw()},toown(){go('ziele',()=>sub='eigene')},
 delphoto(x,b,u){const k=tk(x.delphoto,ago(S.back));run(()=>dropPhoto(u,k))},
 invite(){run(async()=>{const l=location.origin+location.pathname+'#einladung-'+ok(await db.rpc('invite_code'));try{await navigator.clipboard.writeText(l);msg='Der Link ist kopiert.'}catch(z){msg='Dein Einladungslink: '+l}})},
 play(x){run(async()=>{const i=[...S.ideas,...S.recipes].find(o=>o.id===x.play);i.src=ok(await db.storage.from('videos').createSignedUrl(i.video_path,3600)).signedUrl})},
@@ -194,5 +194,6 @@ const player=w=>{const p=Training.plan(w,fit),o=document.createElement('div');o.
  o.addEventListener('click',e=>{const a=e.target.closest('button')?.dataset.a;if(a==='x')close();if(a==='go'){goto(0,true);timer=setInterval(()=>{if(hold)return;left--;if(left<=0){Spiel.play('trill');rest?goto(i,false):goto(i+1,true)}else if($('left'))$('left').innerHTML=time()},1000)}if(a==='hold'){hold=!hold;show()}if(a==='next')rest?goto(i,false):goto(i+1,true);if(a==='prev')goto(i-1,true)});o.addEventListener('keydown',e=>{if(e.key==='Escape')close();if(e.key==='Tab'){const f=[...o.querySelectorAll('button')],z=f.indexOf(document.activeElement);e.preventDefault();f[(z+(e.shiftKey?-1:1)+f.length)%f.length].focus()}});show()};
 const idle=()=>!busy&&!draft&&!nd&&!od&&!rd&&!ld&&!open&&!film&&!newCode&&me()&&!document.querySelector('.player')&&document.visibilityState==='visible'&&S.tab==='gruppe';
 const again=()=>{if(idle())load().then(()=>{if(idle())draw()}).catch(()=>{})};document.addEventListener('visibilitychange',again);setInterval(again,60000);
+if(mode==='up')Klang.load();
 draw();started=true;run(load);
 }
