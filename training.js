@@ -1,0 +1,54 @@
+// Strichmännchen: s Schulter, p Becken, f1/f2 Füße, a1/a2 Hände; Knie und Ellbogen werden berechnet (kb/eb = Richtung) oder mit k1/k2/e1/e2 gesetzt
+const Training=(()=>{
+const st={s:[50,33],p:[50,59],f1:[46,92],f2:[54,92],a1:[45,56],a2:[55,56]};
+const four={s:[68,66],p:[40,66],k1:[40,92],k2:[40,92],f1:[24,92],f2:[24,92],a1:[68,92],a2:[68,92],h:[79,62]};
+const E={
+kniebeuge:{n:'Kniebeugen',t:'Po nach hinten, als wolltest du dich setzen. Fersen bleiben am Boden.',k:1,w:1.5,f:[{...st,f1:[44,92],f2:[50,92],a1:[56,55],a2:[58,55]},{s:[53,52],p:[33,72],f1:[44,92],f2:[50,92],a1:[76,50],a2:[77,52]}]},
+hampel:{n:'Hampelmann',t:'Weich in den Knien landen. Zu anstrengend? Dann nur zur Seite tippen.',k:0,w:.5,f:[{...st,f1:[47,92],f2:[53,92],a1:[41,55],a2:[59,55]},{s:[50,30],p:[50,56],f1:[34,92],f2:[66,92],a1:[38,8],a2:[62,8],flip:1}]},
+liege:{n:'Liegestütze auf den Knien',t:'Körper von Knie bis Kopf in einer Linie. Nur so tief, wie es gut geht.',k:0,w:1.3,f:[{s:[68,69],p:[45,78],k1:[29,89],k2:[29,89],f1:[15,80],f2:[15,80],a1:[68,92],a2:[70,92],h:[78,64]},{s:[70,84],p:[46,85],k1:[29,90],k2:[29,90],f1:[15,81],f2:[15,81],a1:[68,92],a2:[70,92],e1:[59,84],e2:[60,85],h:[81,82]}]},
+plank:{n:'Unterarmstütz',t:'Bauch fest, Po nicht durchhängen lassen und ruhig weiteratmen.',hold:1,w:2.2,f:[{s:[70,72],p:[44,76],f1:[10,90],f2:[11,91],e1:[70,90],e2:[70,90],a1:[82,91],a2:[83,91],h:[80,67]},{s:[70,71],p:[44,74.5],f1:[10,90],f2:[11,91],e1:[70,90],e2:[70,90],a1:[82,91],a2:[83,91],h:[80,66]}]},
+ausfall:{n:'Ausfallschritte',t:'Das hintere Knie sinkt Richtung Boden. Seite bei jeder Runde wechseln.',k:1,w:1.5,f:[{s:[48,33],p:[48,59],f1:[60,92],f2:[36,92],a1:[43,56],a2:[53,56]},{s:[47,46],p:[47,72],f1:[64,92],k1:[64,74],f2:[23,91],k2:[38,90],a1:[42,69],a2:[52,69]}]},
+bruecke:{n:'Beckenheben',t:'Po anspannen und langsam anheben, oben kurz halten.',w:1.6,f:[{s:[26,88],p:[52,88],k1:[64,74],k2:[64,74],f1:[71,91],f2:[72,91],a1:[48,91],a2:[49,91],e1:[37,91],e2:[37,91],h:[14,87]},{s:[27,87],p:[50,72],k1:[66,72],k2:[66,72],f1:[71,91],f2:[72,91],a1:[48,91],a2:[49,91],e1:[37,91],e2:[37,91],h:[15,88]}]},
+crunch:{n:'Bauchpressen',t:'Nur die Schultern anheben, der Nacken bleibt locker.',w:1.4,f:[{s:[32,88],p:[58,88],k1:[69,74],k2:[69,74],f1:[78,91],f2:[79,91],a1:[25,82],a2:[26,82],e1:[34,76],e2:[36,77],h:[20,87]},{s:[37,76],p:[58,88],k1:[69,74],k2:[69,74],f1:[78,91],f2:[79,91],a1:[31,67],a2:[32,67],e1:[42,64],e2:[44,65],h:[28,69]}]},
+katze:{n:'Katze und Kuh',t:'Rücken rund machen und ausatmen, dann sanft durchhängen lassen und einatmen.',w:2.4,f:[{...four,b:-13,h:[79,76]},{...four,b:9,h:[79,56]}]},
+kind:{n:'Haltung des Kindes',t:'Po auf die Fersen, Arme lang nach vorn und tief atmen.',hold:1,w:2.6,f:[{s:[56,82],p:[31,80],k1:[46,91],k2:[46,91],f1:[27,91],f2:[27,91],a1:[79,91],a2:[80,91],h:[66,87],b:-5},{s:[57,83],p:[31,80],k1:[46,91],k2:[46,91],f1:[27,91],f2:[27,91],a1:[81,91],a2:[82,91],h:[67,88],b:-6}]},
+diagonal:{n:'Arm und Bein diagonal strecken',t:'Langsam strecken, der Rücken bleibt gerade. Seiten abwechseln.',w:1.8,f:[four,{...four,f1:[7,64],k1:[23,65],a1:[92,62],e1:[80,63]}]},
+wand:{n:'Wandsitz',t:'Rücken an die Wand, Knie etwa im rechten Winkel. Höher ist leichter.',hold:1,wall:26,w:2.4,f:[{s:[33,46],p:[33,72],f1:[51,92],k1:[50,73],f2:[53,92],k2:[52,73],a1:[48,70],a2:[50,70]},{s:[33,47],p:[33,72.5],f1:[51,92],k1:[50,73],f2:[53,92],k2:[52,73],a1:[48,70],a2:[50,70]}]},
+berg:{n:'Bergsteiger',t:'Die Knie abwechselnd nach vorn ziehen, im eigenen Tempo.',w:.55,f:[{s:[70,68],p:[45,72],f1:[12,91],f2:[42,90],k2:[56,82],a1:[70,92],a2:[72,92],h:[80,63]},{s:[70,68],p:[45,72],f1:[42,90],k1:[56,82],f2:[12,91],a1:[70,92],a2:[72,92],h:[80,63]}]},
+waden:{n:'Wadenheben',t:'Auf die Zehenspitzen und langsam wieder ab. Gern an einem Stuhl festhalten.',w:1.1,toe:1,f:[st,{s:[50,27],p:[50,53],f1:[46,86],f2:[54,86],a1:[45,50],a2:[55,50]}]},
+armkreis:{n:'Armkreisen',t:'Arme seitlich strecken und kleine Kreise ziehen, nach der Hälfte rückwärts.',w:.35,f:[[27,28],[23,33],[27,38],[29,33]].map(a=>({...st,a1:a,a2:[100-a[0],a[1]]}))},
+seite:{n:'Seitlich dehnen',t:'Einen Arm lang über den Kopf ziehen, Seiten abwechseln.',w:2,f:[{s:[45,34],p:[50,59],f1:[42,92],f2:[58,92],a1:[42,57],a2:[34,13],e2:[45,20],flip:1},{s:[55,34],p:[50,59],f1:[42,92],f2:[58,92],a1:[66,13],e1:[55,20],a2:[58,57],flip:1}]},
+vorbeuge:{n:'Vorbeuge',t:'Knie leicht gebeugt, Oberkörper einfach hängen lassen.',k:1,w:2.6,f:[{...st,f1:[48,92],f2:[51,92]},{s:[62,68],p:[44,57],f1:[48,92],f2:[51,92],a1:[64,90],a2:[66,90],h:[70,77],b:-4}]},
+huefte:{n:'Hüfte dehnen',t:'Becken sanft nach vorn schieben. Nach der Hälfte das Bein wechseln.',hold:1,w:2.6,f:[{s:[47,39],p:[47,65],f1:[65,92],k1:[63,75],k2:[36,91],f2:[20,91],a1:[61,71],a2:[62,71]},{s:[51,40],p:[51,66],f1:[65,92],k1:[66,76],k2:[36,91],f2:[20,91],a1:[64,72],a2:[65,72]}]},
+boxen:{n:'Schattenboxen',t:'Locker in den Knien, Fäuste zurück ans Kinn.',k:1,w:.45,f:[{s:[50,35],p:[48,61],f1:[36,92],f2:[60,92],a1:[74,34],a2:[61,31],e2:[58,43]},{s:[50,35],p:[48,61],f1:[36,92],f2:[60,92],a1:[61,31],e1:[58,43],a2:[74,34]}]},
+knie:{n:'Knieheben',t:'Knie abwechselnd bis zur Hüfte, die Arme schwingen mit.',k:1,w:.5,f:[{...st,f1:[62,76],k1:[65,60],a2:[64,44],e2:[58,50],a1:[40,50]},{...st,f2:[62,76],k2:[65,60],a1:[64,44],e1:[58,50],a2:[40,50]}]},
+dips:{n:'Stuhl-Dips',t:'Hände an die Kante eines stabilen Stuhls, der nicht wegrutscht. Ellbogen nach hinten.',chair:1,w:1.5,f:[{s:[38,46],p:[44,68],f1:[74,91],k1:[62,74],f2:[75,91],k2:[63,74],a1:[33,69],a2:[34,69]},{s:[39,57],p:[45,81],f1:[74,91],k1:[62,75],f2:[75,91],k2:[63,75],a1:[33,69],a2:[34,69],e1:[27,58],e2:[28,58]}]},
+seitstuetz:{n:'Seitstütz',t:'Becken hoch halten, nach der Hälfte die Seite wechseln. Leichter mit den Knien am Boden.',hold:1,w:2.2,f:[{s:[66,70],p:[42,79],f1:[10,91],f2:[11,90],e1:[66,90],a1:[78,91],a2:[68,46],h:[76,64]},{s:[66,69],p:[42,77.5],f1:[10,91],f2:[11,90],e1:[66,90],a1:[78,91],a2:[68,45],h:[76,63]}]},
+beine:{n:'Beine heben',t:'Der untere Rücken bleibt am Boden. Leichter mit gebeugten Knien.',w:1.8,f:[{s:[24,88],p:[50,88],f1:[83,86],f2:[84,86],a1:[46,91],a2:[47,91],e1:[35,91],e2:[35,91],h:[12,87]},{s:[24,88],p:[50,88],f1:[56,55],f2:[57,55],a1:[46,91],a2:[47,91],e1:[35,91],e2:[35,91],h:[12,87]}]},
+nacken:{n:'Nacken lockern',t:'Ohr langsam zur Schulter neigen, ohne zu ziehen.',w:2,f:[{...st,h:[42,24],flip:1},{...st,h:[58,24],flip:1}]},
+atmen:{n:'Tief durchatmen',t:'Beim Einatmen die Arme heben, beim Ausatmen langsam senken.',w:3,f:[{...st,a1:[41,55],a2:[59,55],flip:1},{...st,a1:[41,11],a2:[59,11],flip:1}]}};
+const W=[
+{id:'t1',t:'Guten-Morgen-Runde',l:'leicht',z:'Wach werden',r:1,x:[['atmen',30],['nacken',30],['armkreis',40],['seite',40],['katze',40],['knie',40]]},
+{id:'t2',t:'Rücken-Wohltat',l:'leicht',z:'Rücken',r:1,x:[['katze',50],['diagonal',50],['bruecke',50],['kind',45],['diagonal',50],['huefte',60],['kind',45]]},
+{id:'t3',t:'Ganzkörper für den Einstieg',l:'leicht',z:'Ganzer Körper',r:2,x:[['kniebeuge',35],['liege',30],['bruecke',40],['knie',35],['plank',20]]},
+{id:'t4',t:'Ganzkörper mit Schwung',l:'schwerer',z:'Ganzer Körper',r:3,x:[['kniebeuge',40],['liege',40],['ausfall',40],['hampel',40],['plank',35]]},
+{id:'t5',t:'Starke Mitte',l:'mittel',z:'Bauch',r:2,x:[['crunch',35],['plank',30],['beine',35],['seitstuetz',40],['berg',30]]},
+{id:'t6',t:'Beine und Po',l:'mittel',z:'Beine',r:2,x:[['kniebeuge',45],['ausfall',45],['bruecke',45],['waden',40],['wand',30]]},
+{id:'t7',t:'Arme und Schultern',l:'mittel',z:'Arme',r:2,x:[['armkreis',40],['liege',35],['dips',30],['boxen',45],['plank',25]]},
+{id:'t8',t:'Herz in Fahrt',l:'schwerer',z:'Ausdauer',r:3,x:[['hampel',40],['boxen',40],['knie',40],['berg',30]]},
+{id:'t9',t:'Büropause',l:'leicht',z:'Entspannen',r:1,x:[['nacken',40],['armkreis',40],['seite',40],['waden',40],['vorbeuge',40],['atmen',40]]},
+{id:'t10',t:'Abendlich runterkommen',l:'leicht',z:'Dehnen',r:1,x:[['vorbeuge',50],['huefte',60],['katze',50],['bruecke',40],['kind',60],['atmen',60]]}];
+const PAUSE=12;W.forEach(w=>{w.steps=[];for(let i=0;i<w.r;i++)w.x.forEach(([e,s])=>w.steps.push({e,s,r:i+1}));w.min=Math.max(1,Math.round(w.steps.reduce((a,x)=>a+x.s+PAUSE,-PAUSE)/60))});
+const mix=(a,b,k)=>a&&b?[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k]:null;
+const ik=(a,b,l,d)=>{const dx=b[0]-a[0],dy=b[1]-a[1],D=Math.hypot(dx,dy)||.01,h=Math.sqrt(Math.max(0,l*l-D*D/4));return[(a[0]+b[0])/2+dy/D*h*d,(a[1]+b[1])/2-dx/D*h*d]};
+const full=(P,x)=>{const side=x.k?1:0,q={...P};q.k1=P.k1||ik(P.p,P.f1,17,P.flip||!side?-1*(P.f1[0]<P.p[0]?1:-1)*.6:1);q.k2=P.k2||ik(P.p,P.f2,17,P.flip||!side?-1*(P.f2[0]<P.p[0]?1:-1)*.6:1);const s=[P.s[0],P.s[1]+2];q.e1=P.e1||ik(s,P.a1,12.5,side?-1:(P.a1[0]<P.s[0]?-1:1)*-1);q.e2=P.e2||ik(s,P.a2,12.5,side?-1:(P.a2[0]<P.s[0]?-1:1)*-1);
+ if(!P.h){const dx=P.s[0]-P.p[0],dy=P.s[1]-P.p[1],D=Math.hypot(dx,dy);q.h=[P.s[0]+dx/D*12,P.s[1]+dy/D*12]}q.b=P.b||0;return q};
+for(const k in E)E[k].F=E[k].f.map(p=>full(p,E[k]));
+const svg=(k,cls='')=>{const x=E[k],c=x.chair?'<path d="M18 40V92M18 70H36V92" stroke="var(--soft)" stroke-width="3.500" fill="none" stroke-linecap="round" stroke-linejoin="round"/>':x.wall?`<path d="M${x.wall} 20V92" stroke="var(--soft)" stroke-width="4" stroke-linecap="round"/>`:'';
+ return`<svg class="man ${cls}" data-man="${k}" viewBox="0 0 100 100" role="img" aria-label="${x.n}"><path d="M4 95.500H96" stroke="var(--line)" stroke-width="2.500" stroke-linecap="round"/>${c}<g class="m">${pose(x,0)}</g></svg>`};
+const pose=(x,t)=>{const n=x.F.length,u=t/x.w,i=Math.floor(u)%n,k0=u%1,k=n>2?k0:(1-Math.cos(Math.PI*Math.min(1,k0*1.25)))/2,A=x.F[i],B=x.F[(i+1)%n],q={};for(const j of['s','p','f1','f2','a1','a2','k1','k2','e1','e2','h'])q[j]=mix(A[j],B[j],k);const b=A.b+(B.b-A.b)*k,d=a=>a.map(v=>v.toFixed(1)).join(' ');
+ const mx=(q.s[0]+q.p[0])/2,my=(q.s[1]+q.p[1])/2,dx=q.p[0]-q.s[0],dy=q.p[1]-q.s[1],D=Math.hypot(dx,dy)||1,c=[mx+dy/D*b*-1*1.6,my+Math.abs(dx)/D*b*1.6];
+ return`<g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="5.500"><path d="M${d(q.p)}L${d(q.k2)} ${d(q.f2)}M${d(q.s)}L${d(q.e2)} ${d(q.a2)}" stroke="var(--man2)"/><path d="M${d(q.s)}Q${d(c)} ${d(q.p)}M${d(q.p)}L${d(q.k1)} ${d(q.f1)}M${d(q.s)}L${d(q.e1)} ${d(q.a1)}" stroke="var(--hot)"/></g><circle cx="${q.h[0].toFixed(1)}" cy="${q.h[1].toFixed(1)}" r="7.500" fill="var(--hot)"/>${x.toe?`<path d="M${d(q.f1)}l4 ${(92-q.f1[1]).toFixed(1)}M${d(q.f2)}l4 ${(92-q.f2[1]).toFixed(1)}" stroke="var(--hot)" stroke-width="5" stroke-linecap="round"/>`:''}`};
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const tick=now=>{requestAnimationFrame(tick);document.querySelectorAll('svg[data-man]').forEach(s=>{const r=s.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;s.querySelector('.m').innerHTML=pose(E[s.dataset.man],now/1000/(calm?2.500:1))})};requestAnimationFrame(tick);
+return{E,W,PAUSE,svg,pose}})();
