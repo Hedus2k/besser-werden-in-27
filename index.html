@@ -44,7 +44,7 @@ nav .w{display:flex;width:100%}nav button{flex:1;font-weight:700;border-radius:0
 .p ul{list-style:none;padding:0;margin:8px 0}.p li{display:flex;gap:10px;padding:5px 0;align-items:center;flex-wrap:wrap}.p .box{width:24px;height:24px;border-width:2px}.p .box svg{width:14px}.p li span:last-of-type{flex:1;overflow-wrap:anywhere}
 .days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;text-align:center;margin:12px 0}.bar{height:110px;background:var(--tint);border-radius:10px;display:flex;align-items:end;overflow:hidden}.bar i{display:block;width:100%;background:var(--hot)}
 .rule{display:grid;grid-template-columns:1fr auto;gap:0 12px;margin:0}.rule>*{margin:0;padding:10px 0;border-bottom:1px solid var(--line)}.rule dd{font-weight:700}
-form label{display:block;font-weight:700;margin:14px 0 4px}form input:is([type=text],[type=email],[type=password]){width:100%;min-height:48px;padding:8px 14px;border:2px solid var(--soft);border-radius:12px;background:var(--bg)}
+form label{display:block;font-weight:700;margin:14px 0 4px}form input:is([type=text],[type=email],[type=password],[type=date]){width:100%;min-height:48px;padding:8px 14px;border:2px solid var(--soft);border-radius:12px;background:var(--bg)}
 form .prv{display:flex;gap:10px;align-items:center;font-weight:400;font-size:14px;margin:2px 0;min-height:44px}.prv input{width:22px;height:22px;accent-color:var(--hot)}
 .col{width:48px;height:48px;border-radius:50%;padding:0}.col[aria-pressed=true]{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--ink)}
 .lock{background:var(--tint);border-radius:14px;padding:16px;margin:14px 0}form input[readonly]{border-color:transparent;background:var(--tint)}
@@ -71,8 +71,8 @@ const CHECK='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-w
 const CAM='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/></svg>';
 const coon=c=>`<svg viewBox="0 0 120 120" aria-hidden="true"><path d="M22 50 20 14q20 2 30 18zM98 50l2-36q-20 2-30 18z" fill="#5b5470"/><path d="m28 40-2-19q11 3 17 12zM92 40l2-19q-11 3-17 12z" fill="#e8b9b5"/><path d="M60 24c30 0 46 18 48 40 1 18-20 38-48 38S11 82 12 64c2-22 18-40 48-40z" fill="#a49db5"/><path d="M60 24c30 0 46 18 48 40 1 18-20 38-48 38 26-12 34-50 0-78z" fill="#8d859f"/><path d="M54 25h12l-3 28h-6z" fill="#5b5470"/><path d="M14 62q18-22 40-6 6 5 12 0 22-16 40 6-6 24-26 20-14-3-20-14-6 11-20 14-20 4-26-20z" fill="#352e48"/><path d="M20 53q16-13 34-2M100 53q-16-13-34-2" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none"/><ellipse cx="60" cy="84" rx="20" ry="15" fill="#fff"/><circle cx="38" cy="64" r="7" fill="#fff"/><circle cx="82" cy="64" r="7" fill="#fff"/><circle cx="39" cy="65" r="4.500" fill="#17122a"/><circle cx="81" cy="65" r="4.500" fill="#17122a"/><path d="M52 75q8-5 16 0-2 8-8 8t-8-8z" fill="#17122a"/><path d="M52 88q8 7 16 0" stroke="#17122a" stroke-width="2.500" fill="none" stroke-linecap="round"/><path d="M24 96q36 18 72 0l4 12q-40 20-80 0z" fill="${c}"/><path d="m80 104 14-3 4 18-13 1z" fill="${c}"/></svg>`;
 const MAX=25,EXT={'video/mp4':'mp4','video/quicktime':'mov','video/webm':'webm','video/3gpp':'3gp'};
-let filt='Alle',nd=null,draft=null,msg='',busy=false,ready=false,mode='in',mail='';
-const S={me:null,tab:'heute',back:0,users:[],ideas:[]};
+let filt='Alle',sub='punkte',od=null,nd=null,draft=null,msg='',busy=false,ready=false,mode='in',mail='';
+const S={me:null,tab:'heute',back:0,users:[],ideas:[],own:[]};
 let code='';try{code=sessionStorage.getItem('code')||''}catch(e){}
 if(location.hash.startsWith('#einladung-')){code=location.hash.slice(11);mode='up';try{sessionStorage.setItem('code',code)}catch(e){}history.replaceState(null,'',location.pathname)}
 const ok=x=>{if(x.error)throw x.error;return x.data};
@@ -81,9 +81,9 @@ const say=e=>{const m=String(e?.message||e);return DE.find(d=>d[0].test(m))?.[1]
 const run=async f=>{if(busy)return;busy=true;msg='';app.setAttribute('aria-busy','true');try{await f()}catch(e){console.error(e);msg=say(e)}busy=false;app.removeAttribute('aria-busy');draw()};
 const load=async()=>{const {data:{session}}=await db.auth.getSession();if(!session){S.me=null;S.users=[];S.ideas=[];return}
  const now=['w0','m0','h0'].flatMap(s=>[period(s[0],ago(0)),period(s[0],ago(1))]),per=[...new Set([...now,iso(ago(0)),iso(ago(1))])];
- const [m,g,t,p,ph,id]=(await Promise.all([db.from('members').select('*').order('joined_on').order('name'),db.rpc('group_goals'),
+ const [m,g,t,p,ph,id,ow]=(await Promise.all([db.from('members').select('*').order('joined_on').order('name'),db.rpc('group_goals'),
   db.from('ticks').select('member,slot,period').or('created_at.gte.'+ago(9).toISOString()+',period.in.('+[...new Set(now)].join(',')+')'),
-  db.from('member_points').select('*'),db.from('photos').select('member,slot,period,path').in('period',per),db.from('ideas').select('*').order('created_at',{ascending:false}).limit(200)])).map(ok);
+  db.from('member_points').select('*'),db.from('photos').select('member,slot,period,path').in('period',per),db.from('ideas').select('*').order('created_at',{ascending:false}).limit(200),db.from('personal_goals').select('*').order('created_at')])).map(ok);
  const urls=ph.length?ok(await db.storage.from('fotos').createSignedUrls(ph.map(x=>x.path),3600)):[];
  S.users=m.map(x=>({id:x.id,name:x.name,col:x.color,set:x.goals_set_on,pts:p.find(y=>y.member===x.id)?.points||0,goals:{},ticks:{},photos:{}}));
  const by=Object.fromEntries(S.users.map(u=>[u.id,u]));
@@ -91,7 +91,7 @@ const load=async()=>{const {data:{session}}=await db.auth.getSession();if(!sessi
  t.forEach(x=>{if(by[x.member])by[x.member].ticks[x.slot+'|'+x.period]=1});
  ph.forEach(x=>{const u=urls.find(y=>y.path===x.path)?.signedUrl;if(u&&by[x.member])by[x.member].photos[x.slot+'|'+x.period]={url:u,path:x.path}});
  S.ideas=id.map(x=>({id:x.id,by:x.member,cat:x.category,t:x.title,x:x.body,url:x.link||'',kcal:x.kcal??'',vid:x.video_path,src:S.ideas.find(o=>o.id===x.id)?.src}));
- S.me=session.user.id;ready=true};
+ S.own=ow;S.me=session.user.id;ready=true};
 const full=g=>SLOTS.every(k=>g[k]?.t?.trim());
 const offen=u=>!full(u.goals)||u.set===iso(new Date())||new Date().getDate()<=3;
 const me=()=>S.users.find(u=>u.id===S.me);
@@ -104,8 +104,8 @@ const goal=(u,s,d)=>{const g=u.goals[s];if(!g||!g.t)return'';const k=tk(s,d),on=
 const V={
  heute(u){const d=ago(S.back);return`<div class="row" style="justify-content:space-between;margin-top:20px"><h2 style="margin:0">${fmt(d,{weekday:'long',day:'numeric',month:'long'})}</h2><button class="sec" id="back" data-back>${S.back?'Zurück zu heute':'Gestern nachtragen'}</button></div>
  <h2>Tagesziele</h2>${['d0','d1','d2'].map(s=>goal(u,s,d)).join('')}
- ${['w','m','h'].map(t=>u.goals[t+'0']?.t?`<h2>${T[t][0]}</h2><p class="soft">${until(t,d)}</p>${goal(u,t+'0',d)}`:'').join('')}`},
- gruppe(u){const d=ago(0);return`<h2>So läuft es heute</h2>${S.users.map(x=>`<section class="p"><div class="hd">${coon(x.col)}<div><h3>${esc(x.name)}${x===u?' (du)':''}</h3><span class="soft">${dayN(x,d)} von ${['d0','d1','d2'].filter(s=>x.goals[s]?.t).length} Tageszielen geschafft</span></div></div><ul>${['d0','d1','d2'].filter(s=>x.goals[s]?.t).map(s=>{const g=x.goals[s],k=tk(s,d),hide=g.p&&x!==u;return`<li class="${x.ticks[k]?'ok':''}"><span class="box">${CHECK}</span><span>${hide?'Privates Ziel':esc(g.t)}<small class="soft">${x.ticks[k]?' – geschafft':' – noch offen'}</small></span>${x.photos[k]&&!hide?`<img class="ph" src="${esc(x.photos[k].url)}" alt="Foto von ${esc(x.name)}">`:''}</li>`}).join('')}</ul></section>`).join('')}<div style="margin-top:20px"><button class="sec" data-invite>Einladungslink kopieren</button><p class="soft">Wer den Link hat, kann der Gruppe beitreten. Schick ihn nur an Leute, die mitmachen sollen.</p></div>`},
+ ${['w','m','h'].map(t=>u.goals[t+'0']?.t?`<h2>${T[t][0]}</h2><p class="soft">${until(t,d)}</p>${goal(u,t+'0',d)}`:'').join('')}<h2>Eigene Ziele</h2><p>${(n=>n?n===1?'Ein Ziel ist noch offen.':n+' Ziele sind noch offen.':'Hier ist Platz für alles, was nichts mit Punkten zu tun hat.')(mine(u).filter(o=>!o.done_on).length)}</p><button class="sec" data-toown>Eigene Ziele öffnen</button>`},
+ gruppe(u){const d=ago(0);return`<h2>So läuft es heute</h2>${S.users.map(x=>`<section class="p"><div class="hd">${coon(x.col)}<div><h3>${esc(x.name)}${x===u?' (du)':''}</h3><span class="soft">${dayN(x,d)} von ${['d0','d1','d2'].filter(s=>x.goals[s]?.t).length} Tageszielen geschafft</span></div></div><ul>${['d0','d1','d2'].filter(s=>x.goals[s]?.t).map(s=>{const g=x.goals[s],k=tk(s,d),hide=g.p&&x!==u;return`<li class="${x.ticks[k]?'ok':''}"><span class="box">${CHECK}</span><span>${hide?'Privates Ziel':esc(g.t)}<small class="soft">${x.ticks[k]?' – geschafft':' – noch offen'}</small></span>${x.photos[k]&&!hide?`<img class="ph" src="${esc(x.photos[k].url)}" alt="Foto von ${esc(x.name)}">`:''}</li>`}).join('')}</ul>${(l=>l.length?`<p style="font-weight:700;margin-top:12px">Eigene Ziele</p><ul>${l.map(o=>`<li class="${o.done_on?'ok':''}"><span class="box">${CHECK}</span><span>${esc(o.title)}<small class="soft">${o.done_on?' – geschafft':o.due_on?' – bis '+tag(o.due_on):''}</small></span></li>`).join('')}</ul>`:'')(S.own.filter(o=>o.member===x.id&&!o.is_private))}</section>`).join('')}<div style="margin-top:20px"><button class="sec" data-invite>Einladungslink kopieren</button><p class="soft">Wer den Link hat, kann der Gruppe beitreten. Schick ihn nur an Leute, die mitmachen sollen.</p></div>`},
  ideen(u){const L=S.ideas.filter(i=>filt==='Alle'||i.cat===filt);return`<div class="row" style="justify-content:space-between;margin-top:24px"><h2 style="margin:0">Trainings und Rezepte</h2>${nd?'':'<button class="main" id="newidea" data-newidea>Idee teilen</button>'}</div>
  ${nd?`<form id="iform" class="new" novalidate><p style="font-weight:700;margin-top:14px">Was ist es?</p><div class="row">${['Training','Rezept'].map(c=>`<button type="button" class="sec chip" id="k-${c}" data-cat="${c}" aria-pressed="${nd.cat===c}">${c}</button>`).join('')}</div>
  <label for="i-t">Titel</label><input type="text" id="i-t" data-i="t" maxlength="80" value="${esc(nd.t)}">
@@ -118,7 +118,15 @@ const V={
  ${L.map(i=>`<article class="idea"><h3>${esc(i.t)}</h3><p class="soft">${esc(i.cat)}${i.kcal?', '+esc(i.kcal)+' kcal pro Portion':''}, geteilt von ${esc(S.users.find(x=>x.id===i.by)?.name||'jemandem')}</p>${i.src?`<video controls autoplay playsinline src="${esc(i.src)}"></video>`:i.vid?`<button class="sec" data-play="${esc(i.id)}">Video abspielen</button>`:''}${i.x?`<p style="white-space:pre-line">${esc(i.x)}</p>`:''}${i.url?`<a href="${esc(i.url)}" target="_blank" rel="noopener noreferrer">Link öffnen</a>`:''}${i.by===u.id?`<div><button class="sec" data-delidea="${esc(i.id)}">Löschen</button></div>`:''}</article>`).join('')||'<p style="margin-top:20px">Hier ist noch nichts. Teile die erste Idee.</p>'}`},
  punkte(u){return`<h2>Deine letzten sieben Tage</h2><div class="days">${[6,5,4,3,2,1,0].map(n=>{const d=ago(n),c=dayN(u,d);return`<div><div class="bar"><i style="height:${c/3*100}%"></i></div><b>${c}</b><br><span class="soft">${fmt(d,{weekday:'short'})}</span></div>`}).join('')}</div>
  <h2>So gibt es Punkte</h2><dl class="rule">${Object.values(T).map(t=>`<dt>${t[2]>1?'Jedes deiner 3 Tagesziele':t[0]}</dt><dd>${t[1]} ${t[1]===1?'Punkt':'Punkte'}</dd>`).join('')}</dl><p>Nicht geschafft heißt 0 Punkte. Abgezogen wird nie etwas.</p><p class="soft">Die Punkte sammeln sich an. Später gibst du sie für deinen Waschbären aus.</p>`},
- ziele(u){return form(u)}};
+ ziele(u){return`<div class="row" style="margin-top:20px">${[['punkte','Ziele mit Punkten'],['eigene','Eigene Ziele']].map(([k,n])=>`<button class="sec chip" id="s-${k}" data-sub="${k}" aria-pressed="${sub===k}">${n}</button>`).join('')}</div>${sub==='eigene'?own(u):form(u)}`}};
+const mine=u=>S.own.filter(o=>o.member===u.id);
+const tag=d=>fmt(new Date(d+'T12:00'),{day:'numeric',month:'long',year:'numeric'});
+const ownRow=o=>`<div class="goal"><button class="tick ${o.done_on?'ok':''}" id="o-${esc(o.id)}" data-own="${esc(o.id)}" aria-pressed="${!!o.done_on}"><span class="box">${CHECK}</span><span>${esc(o.title)}<br><small class="soft">${[o.done_on?'Geschafft am '+tag(o.done_on):o.due_on?'Bis '+tag(o.due_on):'',o.is_private?'Nur für dich':'Für die Gruppe sichtbar'].filter(Boolean).join(' · ')}</small></span></button><button class="sec" data-editown="${esc(o.id)}" aria-label="${esc(o.title)} bearbeiten">Ändern</button></div>`;
+const own=u=>{const all=mine(u),a=all.filter(o=>!o.done_on).sort((x,y)=>(x.due_on||'9999').localeCompare(y.due_on||'9999')),d=all.filter(o=>o.done_on).sort((x,y)=>y.done_on.localeCompare(x.done_on));
+ return`<div class="row" style="justify-content:space-between;margin-top:24px"><h2 style="margin:0">Eigene Ziele</h2>${od?'':'<button class="main" id="newown" data-newown>Ziel hinzufügen</button>'}</div><p>Für alles, was du sonst noch erreichen möchtest. Hier gibt es keine Punkte, und du kannst jederzeit alles ändern.</p>
+ ${od?`<form id="oform" class="new" novalidate><label for="o-t">Was möchtest du erreichen?</label><input type="text" id="o-t" data-o="title" maxlength="120" placeholder="z. B. Den Keller ausmisten" value="${esc(od.title)}"><label for="o-d">Bis wann? (freiwillig)</label><input type="date" id="o-d" data-o="due_on" value="${esc(od.due_on||'')}"><label class="prv"><input type="checkbox" id="o-p" data-o="is_private" ${od.is_private?'checked':''}>Nur für mich sichtbar</label><p class="err" role="alert">${esc(msg)}</p><div class="row"><button class="main" id="o-ok">Speichern</button><button type="button" class="sec" data-noown>Abbrechen</button>${od.id?'<button type="button" class="sec" data-delown>Löschen</button>':''}</div></form>`:''}
+ ${a.map(ownRow).join('')}${!all.length&&!od?'<p class="soft" style="margin-top:20px">Du hast noch keine eigenen Ziele eingetragen.</p>':''}${d.length?`<h2>Geschafft</h2>${d.map(ownRow).join('')}`:''}${od?'':`<p class="err" role="status">${esc(msg)}</p>`}`};
+
 const slotName=s=>s[0]==='d'?'Tagesziel '+(+s[1]+1):T[s[0]][0];
 const form=u=>{draft??={name:u?.name||'',col:u?.col||COLS[S.users.length%5],goals:JSON.parse(JSON.stringify(u?.goals||{}))};
  const zu=u&&!offen(u),n=new Date(),next=fmt(new Date(n.getFullYear(),n.getMonth()+1,1),{day:'numeric',month:'long'});
@@ -138,10 +146,17 @@ const draw=()=>{const f=document.activeElement?.id,u=me();
  else app.innerHTML=`<header><div class="w"><div class="top"><b>Besser werden in 27</b><button data-out style="font-weight:700">Abmelden</button></div><div class="who">${coon(u.col)}<div><h1>${pts(u)} Punkte</h1><p>Hallo ${esc(u.name)}, heute ${dayN(u,ago(0))} von ${['d0','d1','d2'].filter(s=>u.goals[s]?.t).length} Tageszielen geschafft.</p></div></div></div></header><nav aria-label="Bereiche"><div class="w">${[['heute','Heute'],['gruppe','Gruppe'],['ideen','Ideen'],['punkte','Punkte'],['ziele','Ziele']].map(([k,n])=>`<button id="n-${k}" data-tab="${k}" ${S.tab===k?'aria-current="page"':''}>${n}</button>`).join('')}</div></nav><main class="w">${V[S.tab](u)}<p class="err" role="status">${S.tab==='ziele'||nd?'':esc(msg)}</p></main>${foot}`;
  if(f)document.getElementById(f)?.focus({preventScroll:true})};
 let started=false;
-app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||busy)return;const x=b.dataset,u=me();if(x.tab)nd=null;
+app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||busy)return;const x=b.dataset,u=me();if(x.tab)nd=od=null;
  if('tick'in x){const s=x.tick,p=period(s[0],ago(S.back)),k=s+'|'+p,v=T[s[0]][1];run(async()=>{if(u.ticks[k]){ok(await db.from('ticks').delete().eq('member',u.id).eq('slot',s).eq('period',p));delete u.ticks[k];u.pts-=v}else{ok(await db.from('ticks').insert({slot:s,period:p}));u.ticks[k]=1;u.pts+=v}})}
  else if(x.tab){S.tab=x.tab;draft=null;msg='';draw();scrollTo(0,0);if(x.tab==='gruppe'||x.tab==='ideen')run(load)}
- else if('out'in x)run(async()=>{ok(await db.auth.signOut({scope:'local'}));draft=nd=null;S.me=null;S.users=[];S.ideas=[];S.tab='heute';mode='in'})
+ else if(x.sub){sub=x.sub;draft=od=null;msg='';draw()}
+ else if('toown'in x){S.tab='ziele';sub='eigene';msg='';draw();scrollTo(0,0)}
+ else if('newown'in x){od={title:'',due_on:'',is_private:true};msg='';draw();document.getElementById('o-t').focus()}
+ else if('noown'in x){od=null;msg='';draw()}
+ else if(x.editown){od={...S.own.find(o=>o.id===x.editown)};msg='';draw();document.getElementById('o-t').focus()}
+ else if(x.own)run(async()=>{const o=S.own.find(y=>y.id===x.own),v=o.done_on?null:iso(new Date());ok(await db.from('personal_goals').update({done_on:v}).eq('id',o.id));o.done_on=v})
+ else if('delown'in x){if(!x.sure){x.sure=1;b.textContent='Wirklich löschen?'}else run(async()=>{ok(await db.from('personal_goals').delete().eq('id',od.id));S.own=S.own.filter(o=>o.id!==od.id);od=null})}
+ else if('out'in x)run(async()=>{ok(await db.auth.signOut({scope:'local'}));draft=nd=od=null;S.me=null;S.users=[];S.ideas=[];S.own=[];sub='punkte';S.tab='heute';mode='in'})
  else if('mode'in x){mail=document.getElementById('mail').value;mode=mode==='up'?'in':'up';msg='';draw()}
  else if('invite'in x)run(async()=>{const c=ok(await db.rpc('invite_code')),l=location.origin+location.pathname+'#einladung-'+c;try{await navigator.clipboard.writeText(l);msg='Der Link ist kopiert.'}catch(z){msg='Dein Einladungslink: '+l}})
  else if(x.play)run(async()=>{const i=S.ideas.find(o=>o.id===x.play);i.src=ok(await db.storage.from('videos').createSignedUrl(i.vid,3600)).signedUrl})
@@ -154,11 +169,13 @@ app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||busy)
  else if(x.col){draft.col=x.col;draw()}
  else if(x.delphoto){const k=tk(x.delphoto,ago(S.back));run(()=>dropPhoto(u,k))}
 });
-app.addEventListener('input',e=>{const t=e.target;if(nd&&t.dataset.i)nd[t.dataset.i]=t.value;if(!draft)return;if(t.id==='code')code=t.value.trim();if(t.id==='name')draft.name=t.value;const s=t.dataset.g||t.dataset.p;if(s){const g=draft.goals[s]??={t:'',p:false};if(t.dataset.g)g.t=t.value;else g.p=t.checked}});
+app.addEventListener('input',e=>{const t=e.target;if(od&&t.dataset.o)od[t.dataset.o]=t.type==='checkbox'?t.checked:t.value;if(nd&&t.dataset.i)nd[t.dataset.i]=t.value;if(!draft)return;if(t.id==='code')code=t.value.trim();if(t.id==='name')draft.name=t.value;const s=t.dataset.g||t.dataset.p;if(s){const g=draft.goals[s]??={t:'',p:false};if(t.dataset.g)g.t=t.value;else g.p=t.checked}});
 app.addEventListener('submit',e=>{e.preventDefault();if(busy)return;
  if(e.target.id==='auth'){mail=document.getElementById('mail').value.trim();const pw=document.getElementById('pw').value;
   msg=!/^\S+@\S+\.\S+$/.test(mail)?'Trag bitte eine gültige E-Mail-Adresse ein.':mode==='up'&&pw.length<8?'Das Passwort braucht mindestens 8 Zeichen.':!pw?'Trag bitte dein Passwort ein.':'';if(msg)return draw();
   return run(async()=>{if(mode==='up'){const d=ok(await db.auth.signUp({email:mail,password:pw}));if(!d.session){mode='in';throw Error('Dieses Konto ist noch nicht bestätigt. Sag kurz dem Betreiber Bescheid.')}}else ok(await db.auth.signInWithPassword({email:mail,password:pw}));S.tab='heute';await load()})}
+ if(e.target.id==='oform'){const row={title:od.title.trim(),due_on:od.due_on||null,is_private:od.is_private};msg=row.title?'':'Schreib bitte noch auf, was du erreichen möchtest.';if(msg)return draw();
+  return run(async()=>{ok(await(od.id?db.from('personal_goals').update(row).eq('id',od.id):db.from('personal_goals').insert(row)));od=null;await load()})}
  if(e.target.id==='iform'){const t=nd.t.trim(),x=nd.x.trim(),k=nd.kcal.trim();let url=nd.url.trim();if(url&&!/^[a-z]+:/i.test(url))url='https://'+url;let good=!url;try{good=!url||/^https?:$/.test(new URL(url).protocol)}catch(z){}
  msg=!t?'Gib der Idee bitte einen Titel.':!good?'Der Link stimmt nicht. Er sollte mit https:// anfangen.':k&&nd.cat==='Rezept'&&!/^\d+$/.test(k)?'Trag die Kalorien bitte nur als Zahl ein.':!nd.vid&&!url&&!x?'Füge ein Video, einen Link oder eine Beschreibung hinzu.':'';if(msg)return draw();
  return run(async()=>{let path=null;if(nd.vid){path=S.me+'/'+crypto.randomUUID()+'.'+EXT[nd.vid.type];ok(await db.storage.from('videos').upload(path,nd.vid,{contentType:nd.vid.type}))}
@@ -177,7 +194,7 @@ app.addEventListener('change',async e=>{const s=e.target.dataset.photo,f=e.targe
   await dropPhoto(u,k);ok(await db.storage.from('fotos').upload(path,blob,{contentType:'image/jpeg'}));
   try{ok(await db.from('photos').insert({slot,period:p,path}))}catch(z){await db.storage.from('fotos').remove([path]);throw z}
   u.photos[k]={path,url:URL.createObjectURL(blob)}})});
-const idle=()=>!busy&&!draft&&!nd&&me()&&document.visibilityState==='visible'&&![...document.querySelectorAll('video')].some(v=>!v.paused);
+const idle=()=>!busy&&!draft&&!nd&&!od&&me()&&document.visibilityState==='visible'&&![...document.querySelectorAll('video')].some(v=>!v.paused);
 const again=()=>{if(idle())load().then(()=>{if(idle())draw()}).catch(()=>{})};
 document.addEventListener('visibilitychange',again);setInterval(again,60000);
 draw();started=true;run(load);
