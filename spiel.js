@@ -8,17 +8,17 @@ Den Regenwurm begrüßen|Das ist Wurm Willi. Er winkt ab jetzt jeden Tag.|wurm|f
 Den dicken Stein wegrollen|Dahinter lag ein alter Keks. Nur ein bisschen sandig.|stein|weg
 Die Decke abstützen|Der erste Tunnelabschnitt ist sicher und gemütlich.|balken|bau
 Eine Laterne aufhängen|Es wird warm und hell. Willi tanzt im Licht.|laterne|bau
-Omas ersten Brief holen|„Mein Schatz, iss ordentlich und vergiss die Pausen nicht. Wir drücken dich! Deine Oma“|brief|fund
+Einen geheimnisvollen Zettel finden|„Du schaffst das!“ steht darauf. Daneben ein kleiner Pfotenabdruck. Von wem der wohl ist?|brief|fund
 Den Lehmbatzen wegschieben|Jetzt hat er Lehm an der Nase und findet das sehr schick.|erde|weg
 Die Ameisen über den Gang lassen|217 Ameisen sagen Danke. Eine ist umgekehrt und hat gewinkt.|ameise|freund
-Eine Kartoffel ausgraben|Die gibt es heute Abend für die ganze Familie.|kartoffel|fund
+Eine Kartoffel ausgraben|Das Abendessen ist gerettet. Willi bekommt den ersten Bissen.|kartoffel|fund
 Den Tropfen von der Decke fangen|Plitsch. Pfoten gewaschen, wie es sich gehört.|tropfen|fund
 Ein Kissen aus Moos sammeln|Für das Nickerchen zwischendurch. Er schnarcht ganz leise.|moos|bau
-Den verlorenen Handschuh ausbuddeln|Passt der kleinen Schwester als Schlafsack!|handschuh|fund
+Den verlorenen Handschuh ausbuddeln|Ein perfekter Schlafsack. Nur die Ohren schauen heraus.|handschuh|fund
 Die Schatztruhe freilegen|Darin liegen drei Murmeln und ein sehr alter Bonbon.|truhe|weg
 Den Käfer aus der Klemme befreien|Käfer Karl schenkt ihm ein glänzendes Blatt.|kaefer|freund
 Um das Wasserrohr herum graben|Gluck, gluck, sagt das Rohr. Gluck, sagt der Waschbär.|rohr|weg
-Das Bild der Geschwister auspacken|Er selbst, mit Krone und sechs Pfoten. Sehr gut getroffen.|bild|fund
+Ein Bild vom Traumhaus malen|Mit Kamin, Kissen und einem sehr großen Kühlschrank.|bild|fund
 Einen Wegweiser aufstellen|„Zum neuen Zuhause“ steht drauf. Das Z ist verkehrt herum.|schild|bau
 Dem leisen Kratzen lauschen|Kratz, kratz. Da ist jemand hinter der Wand!|ohr|weg
 Die letzte Erdwand durchbrechen|12 Meter geschafft! Und da lag sogar ein Bauhelm.|erde|weg
@@ -29,7 +29,7 @@ Den Matscheimer auffüllen|Randvoll. Jetzt wird es ernst.|eimer|bau
 Einen Volltreffer landen|Mitten auf die Nase! Der Maulwurf muss kichern.|klumpen|weg
 Eine Matschburg bauen|Mit Turm und Fähnchen. Der Maulwurf ist beeindruckt.|burg|bau
 Eine Pause mit Tee einlegen|Kämpfen macht durstig. Beide trinken Pfefferminztee.|tasse|fund
-Omas Rat lesen|„Wer sich mit Matsch bewirft, mag sich meistens. Kuss, Oma“|brief|fund
+Den zweiten Zettel lesen|„Wer sich mit Matsch bewirft, mag sich meistens.“ Wieder mit Pfotenabdruck.|brief|fund
 Den Matschregen überstehen|Ein großes Blatt ist der beste Regenschirm.|blatt|weg
 Dem Maulwurf die Brille putzen|„Oh! Du bist ja ein ganz Kleiner“, sagt er leise.|brille|freund
 Den Riesenmatschball rollen|Er ist größer als beide zusammen.|klumpen|weg
@@ -42,7 +42,7 @@ Unter dem Bewegungsmelder durchschleichen|Ganz flach auf dem Bauch. Es bleibt du
 Dem Gartenzwerg die Pfote geben|Er sagt nichts, aber er lächelt.|zwerg|freund
 Eine Karotte aus dem Beet mopsen|Er legt als Dank einen schönen Kieselstein hin.|karotte|fund
 Die Glühwürmchen zählen|Es sind neun. Oder zehn. Eins blinkt extra für ihn.|gluehwurm|freund
-Omas Päckchen auspacken|Selbst gehäkelte Ohrenwärmer und ein Zettel: „Bin so stolz auf dich.“|paket|fund
+Ein Päckchen ohne Absender öffnen|Darin sind Ohrenwärmer. Und der bekannte Pfotenabdruck.|paket|fund
 Durch die Hecke schlüpfen|Jetzt hat er ein Blatt hinter dem Ohr. Steht ihm.|hecke|weg
 Den Frosch am Teich begrüßen|Quak heißt Hallo. Und Tschüss. Und Kuchen.|frosch|freund
 Die Schubkarre zur Seite schieben|Einmal Probesitzen musste sein.|karre|weg
@@ -51,7 +51,7 @@ Dem Hofhund in die Augen schauen|Groß, größer, Bruno. Er knurrt ganz vorsicht
 Einen Knochen für Bruno finden|Unter der Regentonne, wo sonst.|knochen|fund
 Mit Bruno teilen|Er leckt dem Waschbären einmal quer übers Gesicht.|napf|freund
 Bruno hinter dem Ohr kraulen|Sein Hinterbein klopft vor Glück auf den Boden.|hund|freund
-Ein Gänseblümchen pflücken|Das ist für Mama, wenn sie nachkommt.|blume|fund
+Ein Gänseblümchen pflücken|Er steckt es sich hinters Ohr und fühlt sich gleich viel mutiger.|blume|fund
 Über das Gartentor klettern|Einmal hoch, einmal runter, einmal gepurzelt.|tor|weg
 Auf der Terrasse Spuren verwischen|Der Schwanz ist ein prima Besen.|pfoten|weg
 Bis zur Haustür schleichen|Da steht sie, riesig und rot. Und ein Blumentopf fällt genau auf den Kopf. Passt!|topf|weg
@@ -61,7 +61,7 @@ Eine Räuberleiter mit Manfred üben|Beim dritten Versuch klappt es.|herz|freund
 Den Briefschlitz aufdrücken|Zu schmal für den Popo. Aber es riecht nach Pfannkuchen.|schlitz|weg
 Die Spinne nach dem Weg fragen|Spinne Susi zeigt mit allen acht Beinen in dieselbe Richtung.|spinne|freund
 Den Gummistiefel untersuchen|Leer. Bis auf ein wirklich gutes Echo.|stiefel|weg
-Omas Dietrich-Anleitung lesen|„Kind, frag erst, ob ein Schlüssel unter der Matte liegt.“|brief|fund
+Den dritten Zettel lesen|„Schau doch mal unter den Blumenkasten.“ Pfotenabdruck, diesmal mit Herzchen.|brief|fund
 Unter dem Blumenkasten nachsehen|Kein Schlüssel, aber eine Schnecke namens Schorsch.|schnecke|freund
 Den Mond als Lampe benutzen|Manfred hält einen Löffel hoch. Es wird hell genug.|mond|bau
 Aus einer Haarnadel ein Werkzeug biegen|Es sieht aus wie eine Ente, funktioniert aber.|nadel|bau
@@ -69,15 +69,15 @@ Den ersten Riegel lösen|Klick!|schloss|weg
 Kurz ganz still sein|Eine Katze schaut aus dem Fenster und zwinkert.|katze|freund
 Den zweiten Riegel lösen|Klick, klick!|schloss|weg
 Die Klingel abkleben|Sicher ist sicher. Manfred wollte unbedingt drücken.|klingel|weg
-Das Bild der Familie aufstellen|Bald sind alle zusammen. Nur noch ein kleines Stück.|bild|bau
+Das Bild vom Traumhaus aufstellen|Es sieht fast genauso aus wie das Haus vor ihm.|bild|bau
 Den dritten Riegel lösen|Klick, klick, KLACK!|schloss|weg
-Die quietschenden Scharniere ölen|Mit Butter vom Pfannkuchen. Oma wäre stolz.|butter|weg
+Die quietschenden Scharniere ölen|Mit Butter vom Pfannkuchen. Den Rest schleckt er von der Pfote.|butter|weg
 Bruno als Wache aufstellen|Er schläft sofort ein, aber sehr aufmerksam.|hund|freund
 Den Türknauf erreichen|Auf Manfred, auf dem Zwerg, auf den Zehenspitzen.|knauf|weg
 Einmal tief Luft holen|Ein, und aus. Er ist ganz schön mutig geworden.|herz|bau
 Den Türknauf drehen|Er dreht sich. Er dreht sich wirklich!|knauf|weg
 Die Tür einen Spalt öffnen|Warme Luft kommt heraus. Es duftet nach Zuhause.|tuer|weg
-Alle herbeiwinken|Mama, Oma und die Kleinen flitzen durch den Garten.|pfoten|freund
+Alle Freunde herbeiwinken|Willi, Manfred und Bruno wollen unbedingt dabei sein.|pfoten|freund
 Über die Schwelle treten|ER IST DRIN! Und der goldene Hausschlüssel hing direkt neben der Tür.|schluessel|fund`.split('\n').map(l=>{const[t,e,p,f]=l.split('|');return{t,e,p,f}});
 const P={
 erde:'<path d="M-46 40q-6-62 40-72 56 2 54 72z" fill="#7a4b3a"/><circle cx="-14" cy="6" r="8" fill="#a87a60"/><circle cx="18" cy="20" r="6" fill="#a87a60"/>',
@@ -182,9 +182,9 @@ const puff=(x,y,n,c,o={})=>{if(calm)return;for(let i=0;i<n&&parts.length<80;i++)
 const say=t=>$('.say').textContent=t;
 const HP=[245,238],REL=()=>S.p>=NEED;
 const setQ=p=>{const q=Math.floor(p/3),c=chap(q);if(S.env!==c||c===2){const k=c===2?(q-33)/20:0;if(S.env!==c||S.k!==k){$('.bg').innerHTML=BG[c](k);S.k=k}
- if(S.env!==c){const n=c,K=WB.kin(S.look,{worn:[]});$('.kin').innerHTML=[['0.27',{worn:['schleife']}],['0.25',{worn:[]}],['0.4',{worn:['brille','muetze']}],['0.42',{worn:['bluemchen']}]].slice(0,n).map(([z,x],i)=>`<g transform="translate(${c===4?[150,540,420,490][i]:[118,160,106,150][i]} ${HP[1]+84-88*z+(i>1&&c<4?-8:10)}) scale(${z})"><g class="k">${WB.draw({...K,...x})}</g></g>`).join('')}S.env=c;$('.foe').innerHTML=c===1?MOLE:''}
+ if(S.env!==c){$('.kin').innerHTML=[P.wurm,MOLE,P.hund].slice(0,c).map((g,i)=>{const e=c===4,x=e?[118,500,410][i]:[104,536,120][i],z=[.62,e?.72:.42,e?.95:.55][i],y=e?[318,262,300][i]:[326,i===1?288:0,300][i];return`<g transform="translate(${x} ${y}) scale(${z})"><g class="k">${g}</g></g>`}).join('')}S.env=c;$('.foe').innerHTML=c===1?MOLE:''}
  if(S.q!==q){S.q=q;$('.prop').innerHTML=q<77?`<g class="pi">${P[Q[q].p]}</g>`:''}};
-const status=()=>{const q=Math.floor(S.p/3);return q>=77?'Er ist drin! Die ganze Familie feiert im neuen Zuhause.':null};
+const status=()=>{const q=Math.floor(S.p/3);return q>=77?'Er ist drin! Er und seine neuen Freunde feiern im warmen Zuhause.':null};
 const set=(p,look)=>{S.p=S.show=Math.min(p,NEED);if(look){S.look=look;$('.hb').innerHTML=WB.draw(look);S.env=-1}S.happy=S.act=S.wob=0;flying=null;busy++;setQ(S.p);say(status()||'')};
 const wait=ms=>new Promise(r=>setTimeout(r,calm?0:ms));
 // spielt den Weg von S.p nach p ab, höchstens in wenigen Sekunden
