@@ -1,4 +1,4 @@
-# Besser werden in 27
+# Pfote drauf!
 
 Eine kleine Ziele-App für unsere Gruppe: drei Tagesziele und je ein Wochen-, Monats- und Halbjahresziel, dazu Punkte, Fotos und geteilte Trainings und Rezepte.
 
