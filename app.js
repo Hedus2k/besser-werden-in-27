@@ -14,7 +14,7 @@ const CHECK='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-w
 const S={me:null,tab:'heute',back:0,users:[],ideas:[],own:[],recipes:[],marks:[],shop:[],inv:[],looks:[],kudos:[],days:{},rec:true};
 let fit=0;try{fit=Math.max(0,Math.min(2,+localStorage.getItem('stufe')||0))}catch(e){}
 const mins=w=>Training.plan(w,fit).min;
-let going=false;
+let going=false,io=null;
 const advance=async(u,to)=>{going=true;saw(u,to);await Spiel.gain(to);going=false;if(['heute','waschbaer'].includes(S.tab)&&!busy&&!film)draw()};
 let ready=false,started=false,busy=false,msg='',mode='in',mail='',sub='punkte',draft=null,ld=null,jl=null,od=null,nd=null,rd=null,open=null,por=2,rf='Alle',tf='Alle',ts='kurz',mi=20,delMe=false,who=null,film=false,code='',newCode='',synced='';
 try{code=sessionStorage.getItem('code')||''}catch(e){}
@@ -40,8 +40,9 @@ const buys=u=>S.inv.filter(i=>i.member===u.id&&(iso(new Date())<'2027-01-01'||i.
 const coins=u=>Math.max(0,J(u).coins-buys(u).reduce((a,i)=>a+i.price,0));
 const owned=u=>[...Spiel.found(J(u)),...buys(u).map(i=>i.item)];
 const sk=u=>'gesehen-'+u.id+(iso(new Date())<'2027-01-01'?'-probe':'');
-const seen=u=>{const a=J(u).pts1;if(u.id!==S.me)return a;let v=null;try{v=localStorage.getItem(sk(u))}catch(e){}if(v===null||isNaN(+v)){u.seen??=a;return Math.min(u.seen,a)}return Math.min(+v,a)};
+const seen=u=>{const a=J(u).pts1;if(u.id!==S.me)return a;let v=null;try{v=localStorage.getItem(sk(u))}catch(e){}if(v===null||isNaN(+v)){if(u.seen==null)saw(u,a);return Math.min(u.seen,a)}return Math.min(+v,a)};
 const saw=(u,v)=>{u.seen=v;try{localStorage.setItem(sk(u),v)}catch(e){}};
+const pend=u=>J(u).pts1-seen(u);
 const waiting=u=>Math.floor(J(u).pts1/3)-Math.floor(seen(u)/3);
 const chip=(a,l,on)=>`<button type="button" class="sec chip" ${a} aria-pressed="${!!on}">${l}</button>`;
 const err=()=>`<p class="err" role="status">${esc(msg)}</p>`;
@@ -50,8 +51,9 @@ const until=(t,d)=>t==='w'?'zählt für die Woche ab '+fmt(new Date(period('w',d
 const goal=(u,s,d,title,v)=>{const g=title?{t:title}:u.goals[s];if(!g?.t)return'';const k=tk(s,d),on=u.ticks[k],p=u.photos[k];v??=T[s[0]][1];
  return`<div class="goal"><button class="tick ${on?'ok':''}" id="t-${s}" data-tick="${s}" aria-pressed="${!!on}"><span class="box">${CHECK}</span><span>${esc(g.t)}</span></button><span class="pt">${pl(v,'Punkt','Punkte')}</span>${title?'':`<label class="cam" title="Foto hinzufügen">${CAM}<input type="file" id="f-${s}" accept="image/*" data-photo="${s}" aria-label="Foto zu ${esc(g.t)} hinzufügen"></label>`}</div>${p?`<img class="ph" src="${esc(p.url)}" alt="Foto zu ${esc(g.t)}"><button class="sec" data-delphoto="${s}">Foto entfernen</button>`:''}`};
 // ---------- Quest ----------
-const quest=u=>{const a=seen(u),q=Math.floor(a/3),w=waiting(u),n=w?3:a%3,c=Spiel.chap(q);if(q>=Spiel.Q.length)return`<h2 class="qt">Level 1 geschafft!</h2><p>Dein Waschbär ist im Haus. Alle weiteren Punkte werden bis Ende März zu Münzen. Am 1. April geht es mit Level 2 weiter.</p>`;
- return`<p class="soft qk">Level 1, ${Spiel.CH[c].n}: Quest ${q-Spiel.CH[c].a+1} von ${Spiel.CH[c].c}</p><h2 class="qt">${esc(Spiel.Q[q].t)}</h2>${w?`<button class="main" data-nextq>${w===1?'Quest ansehen':w+' Quests warten: nächste ansehen'}</button>`:`<div class="dots" aria-hidden="true">${[0,1,2].map(i=>`<i class="${i<n?'on':''}"></i>`).join('')}</div><p class="soft">Quest: ${n} von 3 Punkten. Jeder Haken zählt.</p>`}`};
+const GO=['Losbuddeln!','Los geht’s!','Los geht’s!','Los geht’s!'];
+const quest=u=>{const a=seen(u),q=Math.floor(a/3),w=waiting(u),n=a%3,neu=pend(u),c=Spiel.chap(q);if(q>=Spiel.Q.length)return`<h2 class="qt">Level 1 geschafft!</h2><p>Dein Waschbär ist im Haus. Alle weiteren Punkte werden bis Ende März zu Münzen. Am 1. April geht es mit Level 2 weiter.</p>`;
+ return`<p class="soft qk">Level 1, ${Spiel.CH[c].n}: Quest ${q-Spiel.CH[c].a+1} von ${Spiel.CH[c].c}</p><h2 class="qt">${esc(Spiel.Q[q].t)}</h2><div class="dots" aria-hidden="true">${[0,1,2].map(i=>`<i class="${i<n?'on':i<n+neu?'neu':''}"></i>`).join('')}</div>${neu?`<p class="neu1">${pl(neu,'neuer Punkt wartet','neue Punkte warten')}${w>1?', das reicht für '+w+' Quests':''}!</p><div class="row"><button class="main" id="nextq" data-nextq>${GO[c]}</button>${w>2?'<button class="sec" data-nextq="alle">Alle am Stück</button>':''}</div>`:`<p class="soft">Quest: ${n} von 3 Punkten. Jeder Haken zählt.</p>`}`};
 const trial=()=>iso(new Date())<'2027-01-01'?'<p class="note"><b>Probelauf bis Silvester.</b> Probier alles aus. Am 1. Januar fangen alle Punkte, Münzen und Quests wieder bei 0 an.</p>':'';
 const today=()=>{const d=new Date(),n=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5);return{r:REZEPTE[n%10],w:Training.W[n*3%10]}};
 // ---------- Rezepte ----------
@@ -129,7 +131,8 @@ const draw=()=>{const f=document.activeElement?.id,u=me();
  if(!ready&&S.me===null&&!started)app.innerHTML='<main class="login"><p>Einen Moment …</p></main>';
  else if(S.me&&!u)app.innerHTML=jl?`<header><div class="w who">${WB.pic(jl)}<h1>${esc(jl.name||'Er')} freut sich auf dich</h1></div></header><main class="w">${form()}</main>`:`<main class="w">${builder(ld??={...WB.clean({}),worn:[]},'Gestalte deinen Waschbären','Weiter zu deinen Zielen','<button class="sec" data-out>Abmelden</button>')}</main>`;
  else if(!u)app.innerHTML=login();
- else{const j=J(u);app.innerHTML=`<header><div class="w"><div class="top"><b>Pfote drauf!</b><span class="row nw"><button data-tab="ziele" class="hb ${S.tab==='ziele'?'on':''}">Ziele</button><button data-tab="konto" class="hb ${S.tab==='konto'?'on':''}">Konto</button></span></div><div class="who">${WB.pic(u.look)}<div><h1>${pl(j.total,'Punkt','Punkte')}</h1><p>Hallo ${esc(u.name)}! ${COIN} ${coins(u)}</p></div></div></div></header><nav aria-label="Bereiche"><div class="w">${Object.entries(PT).map(([k,n])=>`<button id="n-${k}" data-tab="${k}" ${S.tab===k?'aria-current="page"':''}>${n}</button>`).join('')}</div></nav><main class="w">${V[S.tab](u)}${['heute'].includes(S.tab)?err():''}</main><footer class="w"></footer>`;
+ else{const j=J(u);app.innerHTML=`<header><div class="w"><div class="top"><b>Pfote drauf!</b><span class="row nw"><button data-tab="ziele" class="hb ${S.tab==='ziele'?'on':''}">Ziele</button><button data-tab="konto" class="hb ${S.tab==='konto'?'on':''}">Konto</button></span></div><div class="who">${WB.pic(u.look)}<div><h1>${pl(j.total,'Punkt','Punkte')}</h1><p>Hallo ${esc(u.name)}! ${COIN} ${coins(u)}</p></div></div></div></header><nav aria-label="Bereiche"><div class="w">${Object.entries(PT).map(([k,n])=>`<button id="n-${k}" data-tab="${k}" ${S.tab===k?'aria-current="page"':''}>${n}</button>`).join('')}</div></nav><main class="w">${V[S.tab](u)}${['heute'].includes(S.tab)?err():''}${S.tab==='heute'&&!going&&pend(u)?`<button class="main" id="hoch" data-hoch><span>+${pend(u)} ${pend(u)>1?'Punkte':'Punkt'} für ${esc(WB.clean(u.look).name||'deinen Waschbären')}</span><b>Ansehen</b></button>`:''}</main><footer class="w"></footer>`;
+  const nb=$('nextq');io?.disconnect();if(nb&&S.tab==='heute'&&!going){io=new IntersectionObserver(([z])=>$('hoch')?.classList.toggle('on',!z.isIntersecting),{threshold:.9});io.observe(nb)}
   const sl=$('scene');if(sl){const w=S.tab==='waschbaer'&&S.users.find(x=>x.id===who)||u,key=w.id+JSON.stringify(w.look);sl.append(Spiel.box);if(!film&&(synced!==key||Spiel.cur()!==seen(w))&&!busy&&!going){Spiel.set(seen(w),w.look);synced=key}}}
  if(f)$(f)?.focus({preventScroll:true})};
 const leave=()=>{going=false;delMe=false;draft=od=nd=rd=open=ld=null;msg='';newCode='';film=false;Spiel.stop();synced=''};
@@ -144,8 +147,9 @@ const badVid=f=>!EXT[f.type]?'Dieses Format geht nicht. Nimm ein Video als MP4, 
 const link=v=>{v=v.trim();if(!v)return'';if(!/^[a-z]+:/i.test(v))v='https://'+v;try{return/^https?:$/.test(new URL(v).protocol)?v:null}catch(e){return null}};
 const go=(t,f)=>{leave();S.tab=t;who=null;f?.();draw();scrollTo(0,0)};
 const A={
-tick(x,b,u){const s=x.tick,p=period(s[0],ago(S.back)),k=s+'|'+p,was=seen(u),had=u.ticks[k];run(async()=>{if(had){ok(await db.from('ticks').delete().eq('member',u.id).eq('slot',s).eq('period',p));delete u.ticks[k]}else{ok(await db.from('ticks').insert({slot:s,period:p}));u.ticks[k]=1}S.days=ok(await db.rpc('point_days'))||{};S.users.forEach(z=>z.J=null);const now=J(u).pts1;if(now>was){const k=Math.floor(was/3),many=Math.floor(now/3)-k>1,to=many?(k+1)*3:now;if(S.tab==='heute')advance(u,to);else saw(u,to);toast(now>=Spiel.NEED&&!many?'Er ist drin!':Math.floor(now/3)>k?'Quest geschafft: '+Spiel.Q[k].t:'Weiter so! Noch '+pl(3-now%3,'Punkt','Punkte')+' bis zur geschafften Quest.')}else{saw(u,Math.min(seen(u),now));synced=''}})},
-nextq(x,b,u){if(going)return;b.disabled=true;b.style.opacity=.5;const a=seen(u),k=(Math.floor(a/3)+1)*3,e=J(u).pts1;advance(u,Math.floor(e/3)*3===k?e:k)},
+tick(x,b,u){const s=x.tick,p=period(s[0],ago(S.back)),k=s+'|'+p,was=seen(u),had=u.ticks[k];run(async()=>{if(had){ok(await db.from('ticks').delete().eq('member',u.id).eq('slot',s).eq('period',p));delete u.ticks[k]}else{ok(await db.from('ticks').insert({slot:s,period:p}));u.ticks[k]=1}S.days=ok(await db.rpc('point_days'))||{};S.users.forEach(z=>z.J=null);const now=J(u).pts1;if(now<was){saw(u,now);synced=''}})},
+nextq(x,b,u){if(going)return;const a=seen(u),k=(Math.floor(a/3)+1)*3,e=J(u).pts1;if(e<=a)return;app.querySelectorAll('[data-nextq]').forEach(z=>{z.disabled=true;z.style.opacity=.5});$('hoch')?.remove();advance(u,x.nextq==='alle'||e<k||Math.floor(e/3)*3===k?e:k)},
+hoch(x,b,u){if(going)return;b.remove();const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;scrollTo({top:0,behavior:calm?'auto':'smooth'});setTimeout(()=>$('nextq')?.click(),calm?100:750)},
 pfote(x){run(async()=>{ok(await db.from('kudos').insert({to_member:x.pfote}));S.kudos=[...S.kudos,{from_member:S.me,to_member:x.pfote,day:iso(new Date())}];Spiel.play('kicher')})},
 tab(x){go(x.tab);if(['gruppe','rezepte','training','waschbaer'].includes(x.tab))run(load)},
 out(){run(async()=>{ok(await db.auth.signOut({scope:'local'}));leave();Object.assign(S,{me:null,users:[],ideas:[],own:[],recipes:[],marks:[],shop:[],inv:[],looks:[],kudos:[],days:{},tab:'heute'});jl=null;mode='in';sub='punkte'})},
