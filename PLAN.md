@@ -1,6 +1,6 @@
 # Plan fürs Spiel
 
-Jedes Level hat 77 Quests zu je 3 Punkten (231 Punkte). Ein Quartal pro Level. Wer länger braucht, spielt sein Level zu Ende.
+Jedes Level hat 65 Quests zu je 3 Punkten (195 Punkte). Ein Quartal pro Level. Wer länger braucht, spielt sein Level zu Ende.
 
 Die Hauptfigur ist ein Waschbär, der **allein** durch die Gegend streift und ein warmes Zuhause sucht. Keine Oma, keine Geschwister. Unterwegs findet er Freunde (Willi, Manfred, Bruno) und Zettel mit einem Pfotenabdruck.
 

@@ -1,6 +1,6 @@
 // Level 1: Quests, Fortschritt und Szene
 const Spiel=(()=>{
-const NEED=231,CH=[{n:'Der Tunnel',a:0,c:20},{n:'Der Maulwurf',a:20,c:13},{n:'Der Vorgarten',a:33,c:20},{n:'Die Haustür',a:53,c:24}];
+const NEED=195,CH=[{n:'Der Tunnel',a:0,c:17},{n:'Der Maulwurf',a:17,c:11},{n:'Der Vorgarten',a:28,c:17},{n:'Die Haustür',a:45,c:20}];
 // Titel|Erfolg|Gegenstand|Wirkung (weg, freund, fund, bau)|Vorfreude auf danach
 const Q=`Ein Loch in die Erde buddeln|Er passt genau hinein, sogar mit dem Popo.|erde|weg
 Die große Wurzel durchnagen|Knack! Der Weg ist frei.|wurzel|weg
@@ -11,9 +11,6 @@ Eine Laterne aufhängen|Es wird warm und hell. Willi tanzt im Licht.|laterne|bau
 Einen geheimnisvollen Zettel finden|„Du schaffst das!“ steht darauf. Daneben ein kleiner Pfotenabdruck. Von wem der wohl ist?|brief|fund
 Den Lehmbatzen wegschieben|Jetzt hat er Lehm an der Nase und findet das sehr schick.|erde|weg
 Die Ameisen über den Gang lassen|217 Ameisen sagen Danke. Eine ist umgekehrt und hat gewinkt.|ameise|freund
-Eine Kartoffel ausgraben|Das Abendessen ist gerettet. Willi bekommt den ersten Bissen.|kartoffel|fund
-Den Tropfen von der Decke fangen|Plitsch. Pfoten gewaschen, wie es sich gehört.|tropfen|fund
-Ein Kissen aus Moos sammeln|Für das Nickerchen zwischendurch. Er schnarcht ganz leise.|moos|bau
 Den verlorenen Handschuh ausbuddeln|Ein perfekter Schlafsack. Nur die Ohren schauen heraus.|handschuh|fund
 Die Schatztruhe freilegen|Darin liegen drei Murmeln und ein sehr alter Bonbon.|truhe|weg
 Den Käfer aus der Klemme befreien|Käfer Karl schenkt ihm ein glänzendes Blatt.|kaefer|freund
@@ -24,13 +21,11 @@ Dem leisen Kratzen lauschen|Kratz, kratz. Da ist jemand hinter der Wand!|ohr|weg
 Die letzte Erdwand durchbrechen|12 Meter geschafft! Und da lag sogar ein Bauhelm.|erde|weg
 Dem Maulwurf Hallo sagen|„Wer buddelt da in MEINEM Keller?“, brummt er.|klumpen|weg
 Den ersten Matschball formen|Schön rund und schön matschig.|klumpen|bau
-Hinter dem Erdhügel in Deckung gehen|Platsch! Der ging knapp vorbei.|erde|bau
 Den Matscheimer auffüllen|Randvoll. Jetzt wird es ernst.|eimer|bau
 Einen Volltreffer landen|Mitten auf die Nase! Der Maulwurf muss kichern.|klumpen|weg
 Eine Matschburg bauen|Mit Turm und Fähnchen. Der Maulwurf ist beeindruckt.|burg|bau
 Eine Pause mit Tee einlegen|Kämpfen macht durstig. Beide trinken Pfefferminztee.|tasse|fund
 Den zweiten Zettel lesen|„Wer sich mit Matsch bewirft, mag sich meistens.“ Wieder mit Pfotenabdruck.|brief|fund
-Den Matschregen überstehen|Ein großes Blatt ist der beste Regenschirm.|blatt|weg
 Dem Maulwurf die Brille putzen|„Oh! Du bist ja ein ganz Kleiner“, sagt er leise.|brille|freund
 Den Riesenmatschball rollen|Er ist größer als beide zusammen.|klumpen|weg
 Gemeinsam lachen|Sie kugeln sich, bis der Bauch wehtut.|herz|freund
@@ -40,12 +35,10 @@ Den Rasensprenger austricksen|Zack, zack, zack und trocken geblieben. Fast.|spre
 Dem Igel Platz machen|Igel Ida schnauft vorbei und lässt einen Apfel da.|igel|freund
 Unter dem Bewegungsmelder durchschleichen|Ganz flach auf dem Bauch. Es bleibt dunkel.|lampe|weg
 Dem Gartenzwerg die Pfote geben|Er sagt nichts, aber er lächelt.|zwerg|freund
-Eine Karotte aus dem Beet mopsen|Er legt als Dank einen schönen Kieselstein hin.|karotte|fund
 Die Glühwürmchen zählen|Es sind neun. Oder zehn. Eins blinkt extra für ihn.|gluehwurm|freund
 Ein Päckchen ohne Absender öffnen|Darin sind Ohrenwärmer. Und der bekannte Pfotenabdruck.|paket|fund
 Durch die Hecke schlüpfen|Jetzt hat er ein Blatt hinter dem Ohr. Steht ihm.|hecke|weg
 Den Frosch am Teich begrüßen|Quak heißt Hallo. Und Tschüss. Und Kuchen.|frosch|freund
-Die Schubkarre zur Seite schieben|Einmal Probesitzen musste sein.|karre|weg
 Den Ball zurückrollen|Der Hofhund wedelt. Moment, welcher Hofhund?|ball|weg
 Dem Hofhund in die Augen schauen|Groß, größer, Bruno. Er knurrt ganz vorsichtig.|hund|freund
 Einen Knochen für Bruno finden|Unter der Regentonne, wo sonst.|knochen|fund
@@ -53,28 +46,23 @@ Mit Bruno teilen|Er leckt dem Waschbären einmal quer übers Gesicht.|napf|freun
 Bruno hinter dem Ohr kraulen|Sein Hinterbein klopft vor Glück auf den Boden.|hund|freund
 Ein Gänseblümchen pflücken|Er steckt es sich hinters Ohr und fühlt sich gleich viel mutiger.|blume|fund
 Über das Gartentor klettern|Einmal hoch, einmal runter, einmal gepurzelt.|tor|weg
-Auf der Terrasse Spuren verwischen|Der Schwanz ist ein prima Besen.|pfoten|weg
 Bis zur Haustür schleichen|Da steht sie, riesig und rot. Und ein Blumentopf fällt genau auf den Kopf. Passt!|topf|weg
 Die Fußmatte ausschütteln|„Herzlich willkommen“ steht drauf. Wie nett!|matte|weg
 An der Tür lauschen|Drinnen schnarcht jemand. Oder etwas.|ohr|weg
 Eine Räuberleiter mit Manfred üben|Beim dritten Versuch klappt es.|herz|freund
 Den Briefschlitz aufdrücken|Zu schmal für den Popo. Aber es riecht nach Pfannkuchen.|schlitz|weg
 Die Spinne nach dem Weg fragen|Spinne Susi zeigt mit allen acht Beinen in dieselbe Richtung.|spinne|freund
-Den Gummistiefel untersuchen|Leer. Bis auf ein wirklich gutes Echo.|stiefel|weg
 Den dritten Zettel lesen|„Schau doch mal unter den Blumenkasten.“ Pfotenabdruck, diesmal mit Herzchen.|brief|fund
 Unter dem Blumenkasten nachsehen|Kein Schlüssel, aber eine Schnecke namens Schorsch.|schnecke|freund
-Den Mond als Lampe benutzen|Manfred hält einen Löffel hoch. Es wird hell genug.|mond|bau
 Aus einer Haarnadel ein Werkzeug biegen|Es sieht aus wie eine Ente, funktioniert aber.|nadel|bau
 Den ersten Riegel lösen|Klick!|schloss|weg
 Kurz ganz still sein|Eine Katze schaut aus dem Fenster und zwinkert.|katze|freund
 Den zweiten Riegel lösen|Klick, klick!|schloss|weg
-Die Klingel abkleben|Sicher ist sicher. Manfred wollte unbedingt drücken.|klingel|weg
 Das Bild vom Traumhaus aufstellen|Es sieht fast genauso aus wie das Haus vor ihm.|bild|bau
 Den dritten Riegel lösen|Klick, klick, KLACK!|schloss|weg
 Die quietschenden Scharniere ölen|Mit Butter vom Pfannkuchen. Den Rest schleckt er von der Pfote.|butter|weg
 Bruno als Wache aufstellen|Er schläft sofort ein, aber sehr aufmerksam.|hund|freund
 Den Türknauf erreichen|Auf Manfred, auf dem Zwerg, auf den Zehenspitzen.|knauf|weg
-Einmal tief Luft holen|Ein, und aus. Er ist ganz schön mutig geworden.|herz|bau
 Den Türknauf drehen|Er dreht sich. Er dreht sich wirklich!|knauf|weg
 Die Tür einen Spalt öffnen|Warme Luft kommt heraus. Es duftet nach Zuhause.|tuer|weg
 Alle Freunde herbeiwinken|Willi, Manfred und Bruno wollen unbedingt dabei sein.|pfoten|freund
@@ -143,12 +131,12 @@ const TREASURE=[['Glitzermurmel','#6fb7e8'],['Goldknopf','#ffc83d'],['Blaue Fede
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const monday=s=>{const d=new Date(s+'T12:00');d.setDate(d.getDate()-(d.getDay()+6)%7);return iso(d)};
 // days: [[Datum, Punkte, Tagesziele], ...] aufsteigend; dieselbe Rechnung wie private.coins in der Datenbank
-const journey=days=>{let lvl=1,pr=0,coins=0,total=0;const done=[],stars=[],reach=[],wk={};
+const journey=days=>{let lvl=1,pr=0,coins=10,total=0;const done=[],stars=[],reach=[],wk={};
  for(const[day,p,c]of days||[]){const y=+day.slice(0,4),q=Math.max(1,(y-2027)*4+Math.ceil(+day.slice(5,7)/3));total+=p;let rest=p;
-  if(c>=3){coins++;stars.push(day);const m=monday(day);wk[m]=(wk[m]||0)+1}
+  if(c>=3){coins+=2;stars.push(day);const m=monday(day);wk[m]=(wk[m]||0)+1}
   while(rest>0){if(pr>=NEED){if(lvl<q){lvl++;pr=0}else{coins+=rest;break}}const t=Math.min(rest,NEED-pr);for(let i=Math.floor(pr/3)+1;i*3<=pr+t;i++)if(lvl===1)done.push({i:i-1,day});pr+=t;rest-=t;if(pr>=NEED)reach.push({lvl,day})}}
  const boxes=Object.keys(wk).filter(m=>wk[m]>=5).sort();return{lvl,pr,coins,total,done,stars,boxes,reach,pts1:lvl>1?NEED:pr,week:wk}};
-const chap=q=>q>=77?4:CH.findIndex(c=>q<c.a+c.c);
+const chap=q=>q>=Q.length?4:CH.findIndex(c=>q<c.a+c.c);
 const found=j=>['bauhelm','maulbrille','blumentopf','schluessel'].filter((_,i)=>j.pts1>=(CH[i].a+CH[i].c)*3);
 // ---------- Ton ----------
 let ac=null,on=false;try{on=localStorage.getItem('ton')==='1'}catch(e){}
@@ -182,10 +170,10 @@ const T=(e,v)=>e&&e.setAttribute('transform',v);
 const puff=(x,y,n,c,o={})=>{if(calm)return;for(let i=0;i<n&&parts.length<80;i++){const a=o.up?-Math.PI/2+(Math.random()-.5)*1.4:Math.random()*6.3,v=60+Math.random()*170,e=document.createElementNS(NS,o.h?'path':'circle');if(o.h)e.setAttribute('d','M0 10C-18-4-10-16 0-7 10-16 18-4 0 10z');else e.setAttribute('r',3+Math.random()*6);e.setAttribute('fill',c[i%c.length]);$('.fx').append(e);parts.push({e,x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,g:o.h?-30:420,l:o.h?1.3:.8})}};
 const say=t=>$('.say').textContent=t;
 const HP=[245,238],REL=()=>S.p>=NEED;
-const setQ=p=>{const q=Math.floor(p/3),c=chap(q);if(S.env!==c||c===2){const k=c===2?(q-33)/20:0;if(S.env!==c||S.k!==k){$('.bg').innerHTML=BG[c](k);S.k=k}
+const setQ=p=>{const q=Math.floor(p/3),c=chap(q);if(S.env!==c||c===2){const k=c===2?(q-CH[2].a)/CH[2].c:0;if(S.env!==c||S.k!==k){$('.bg').innerHTML=BG[c](k);S.k=k}
  if(S.env!==c){$('.kin').innerHTML=[P.wurm,MOLE,P.hund].slice(0,c).map((g,i)=>{const e=c===4,x=e?[118,500,410][i]:[104,536,120][i],z=[.62,e?.72:.42,e?.95:.55][i],y=e?[318,262,300][i]:[326,i===1?288:0,300][i];return`<g transform="translate(${x} ${y}) scale(${z})"><g class="k">${g}</g></g>`}).join('')}S.env=c;$('.foe').innerHTML=c===1?MOLE:''}
- if(S.q!==q){S.q=q;$('.prop').innerHTML=q<77?`<g class="pi">${P[Q[q].p]}</g>`:''}};
-const status=()=>{const q=Math.floor(S.p/3);return q>=77?'Er ist drin! Er und seine neuen Freunde feiern im warmen Zuhause.':null};
+ if(S.q!==q){S.q=q;$('.prop').innerHTML=q<Q.length?`<g class="pi">${P[Q[q].p]}</g>`:''}};
+const status=()=>{const q=Math.floor(S.p/3);return q>=Q.length?'Er ist drin! Er und seine neuen Freunde feiern im warmen Zuhause.':null};
 const set=(p,look)=>{S.p=S.show=Math.min(p,NEED);if(look){S.look=look;$('.hb').innerHTML=WB.draw(look);S.env=-1}S.happy=S.act=S.wob=0;flying=null;busy++;setQ(S.p);say(status()||'')};
 const wait=ms=>new Promise(r=>setTimeout(r,calm?0:ms));
 // spielt den Weg von S.p nach p ab, höchstens in wenigen Sekunden
@@ -205,7 +193,7 @@ let last=0;const frame=now=>{requestAnimationFrame(frame);if(!box.isConnected)re
  const h=H.querySelector('.happy'),op=H.querySelector('.open');if(h){h.style.display=S.happy>0&&!D?'':'none';op.style.display=S.happy>0&&!D?'none':'';T(op,!calm&&(t%3.7<.13)?'translate(0 -7) scale(1 .1)':'')}
  if(D&&S.kind==='dig'&&Math.random()<.5)puff(HP[0]+80,HP[1]+20,1,['#8a5a43','#a87a60','#6d4540'],{up:1});
  const sc=$('.scroll');if(sc)T(sc,`translate(${-((S.show*26)%640)} 0)`);
- if(S.q<77&&S.q>=0){const c=S.env,k=Math.max(0,Math.min(1,(S.show-S.q*3)/3)),f=Q[S.q].f,pi=$('.pi');let x=c===1?(f==='bau'||f==='fund'?322:352):430-k*26,y=c===1?290:286,z=c===1?.62:1,r=S.wob>0?Math.sin(t*34)*S.wob*9:0,o=1;if(f==='bau'){z*=.45+.55*k;o=.45+.55*k}if(f==='weg')r+=k*16;if(f==='freund'&&!calm)y-=Math.abs(Math.sin(t*3))*5;
+ if(S.q<Q.length&&S.q>=0){const c=S.env,k=Math.max(0,Math.min(1,(S.show-S.q*3)/3)),f=Q[S.q].f,pi=$('.pi');let x=c===1?(f==='bau'||f==='fund'?322:352):430-k*26,y=c===1?290:286,z=c===1?.62:1,r=S.wob>0?Math.sin(t*34)*S.wob*9:0,o=1;if(f==='bau'){z*=.45+.55*k;o=.45+.55*k}if(f==='weg')r+=k*16;if(f==='freund'&&!calm)y-=Math.abs(Math.sin(t*3))*5;
   if(flying){S.fly=Math.min(1,S.fly+dt*1.5);if(flying==='weg'){x+=S.fly*170;r+=S.fly*200;o=1-S.fly}else if(flying==='fund'){x+=(HP[0]+6-x)*S.fly;y+=(HP[1]-170-y)*S.fly}else if(flying==='freund')y-=Math.abs(Math.sin(t*8))*16;else z*=1+Math.sin(S.fly*Math.PI)*.14}
   T($('.prop'),`translate(${x} ${y}) rotate(${r}) scale(${z})`);$('.prop').setAttribute('opacity',Math.max(0,o))}
  if(S.env===1)T($('.foe'),`translate(${450+Math.sin(t*50)*S.foe*7} ${HP[1]-(S.happy>0?Math.abs(Math.sin(t*7))*8:0)}) rotate(${S.foe*9+(calm?0:Math.sin(t*1.7)*2)} 0 80)`);
