@@ -1,6 +1,8 @@
 // Level 1: Quests, Fortschritt und Szene
 const Spiel=(()=>{
 const NEED=195,CH=[{n:'Der Tunnel',a:0,c:17},{n:'Der Maulwurf',a:17,c:11},{n:'Der Vorgarten',a:28,c:17},{n:'Die Haustür',a:45,c:20}];
+// Bewegung je Quest: d graben, w werfen, t winken, r trinken, c tragen, s schieben, h lauschen, u umarmen, m staunen
+const ART='ddtscmmsmddsdtchdtccwwrmtsuudmthtmmstsmdcucshchustmmtthscttuststm',DAUER={d:.95,w:.95,t:.95,r:1.7,c:1.5,s:1.4,h:1.6,u:1.5,m:1.3},LAUT={d:'dig',w:'platsch',s:'dig',m:'trill',c:'trill'};
 // Titel|Erfolg|Gegenstand|Wirkung (weg, freund, fund, bau)|Vorfreude auf danach
 const Q=`Ein Loch in die Erde buddeln|Er passt genau hinein, sogar mit dem Popo.|erde|weg
 Die große Wurzel durchnagen|Knack! Der Weg ist frei.|wurzel|weg
@@ -66,7 +68,7 @@ Den Türknauf erreichen|Auf Manfred, auf dem Zwerg, auf den Zehenspitzen.|knauf|
 Den Türknauf drehen|Er dreht sich. Er dreht sich wirklich!|knauf|weg
 Die Tür einen Spalt öffnen|Warme Luft kommt heraus. Es duftet nach Zuhause.|tuer|weg
 Alle Freunde herbeiwinken|Willi, Manfred und Bruno wollen unbedingt dabei sein.|pfoten|freund
-Über die Schwelle treten|ER IST DRIN! Und der goldene Hausschlüssel hing direkt neben der Tür.|schluessel|fund`.split('\n').map(l=>{const[t,e,p,f]=l.split('|');return{t,e,p,f}});
+Über die Schwelle treten|ER IST DRIN! Und der goldene Hausschlüssel hing direkt neben der Tür.|schluessel|fund`.split('\n').map((l,i)=>{const[t,e,p,f]=l.split('|');return{t,e,p,f,m:ART[i]}});
 const P={
 erde:'<path d="M-46 40q-6-62 40-72 56 2 54 72z" fill="#7a4b3a"/><circle cx="-14" cy="6" r="8" fill="#a87a60"/><circle cx="18" cy="20" r="6" fill="#a87a60"/>',
 wurzel:'<path d="M4-70q-14 40 0 60t-10 50M0-20q24 8 34 34M-2-34q-24 6-32 26" stroke="#c99d73" stroke-width="13" stroke-linecap="round" fill="none"/>',
@@ -173,27 +175,35 @@ const HP=[245,238],REL=()=>S.p>=NEED;
 const setQ=p=>{const q=Math.floor(p/3),c=chap(q);if(S.env!==c||c===2){const k=c===2?(q-CH[2].a)/CH[2].c:0;if(S.env!==c||S.k!==k){$('.bg').innerHTML=BG[c](k);S.k=k}
  if(S.env!==c){$('.kin').innerHTML=[P.wurm,MOLE,P.hund].slice(0,c).map((g,i)=>{const e=c===4,x=e?[118,500,410][i]:[104,536,120][i],z=[.62,e?.72:.42,e?.95:.55][i],y=e?[318,262,300][i]:[326,i===1?288:0,300][i];return`<g transform="translate(${x} ${y}) scale(${z})"><g class="k">${g}</g></g>`}).join('')}S.env=c;$('.foe').innerHTML=c===1?MOLE:''}
  if(S.q!==q){S.q=q;$('.prop').innerHTML=q<Q.length?`<g class="pi">${P[Q[q].p]}</g>`:''}};
+// Pfoten bzw. Gegenstand vor den Waschbären holen, solange die Bewegung es braucht
+const vorn=k=>{const h=$('.hero'),p=$('.prop'),H=$('.hb'),a=H.querySelector('.ar'),l=H.querySelector('.al'),kopf=H.querySelector('.head');if(!kopf)return;(k==='r'||k==='c'||k==='u'?h:$('.kin')).after(p);if(k==='r'||k==='m'||k==='c'){kopf.after(l);l.after(a)}else{kopf.before(l,a)}H.querySelector('.oh').style.display=k==='m'?'':'none'};
 const status=()=>{const q=Math.floor(S.p/3);return q>=Q.length?'Er ist drin! Er und seine neuen Freunde feiern im warmen Zuhause.':null};
-const set=(p,look)=>{S.p=S.show=Math.min(p,NEED);if(look){S.look=look;$('.hb').innerHTML=WB.draw(look);S.env=-1}S.happy=S.act=S.wob=0;flying=null;busy++;setQ(S.p);say(status()||'')};
+const set=(p,look)=>{S.p=S.show=Math.min(p,NEED);if(look){S.look=look;$('.hb').innerHTML=WB.draw(look);S.env=-1}S.happy=S.act=S.wob=0;flying=null;busy++;vorn('');setQ(S.p);say(status()||'')};
 const wait=ms=>new Promise(r=>setTimeout(r,calm?0:ms));
 // spielt den Weg von S.p nach p ab, höchstens in wenigen Sekunden
 const gain=async(p,o={})=>{p=Math.min(p,NEED);if(p<=S.p){set(p);return}const my=++busy,n=Math.floor(p/3)-Math.floor(S.p/3),fast=o.fast||n>2;
- while(S.p<p){if(my!==busy)return;const q=Math.floor(S.p/3),c=chap(q),st=S.p%3,step=fast?Math.min(p-S.p,3-st):1;S.p+=step;S.act=fast?.55:.95;S.kind=c===0?'dig':c===1?'wurf':'tap';S.wob=1;play(c===0?'dig':c===1?'platsch':'kicher');if(c===1)S.foe=1;
-  await wait(fast?450:900);if(my!==busy)return;
-  if(S.p%3===0){S.happy=fast?.8:2.2;flying=Q[q].f;S.fly=0;puff(HP[0]+150,HP[1]-10,fast?6:14,Q[q].f==='freund'?['#ff8fa3','#ffc2cc']:['#ffdf9e','#fff6d8','#ffb38a'],{up:1,h:Q[q].f==='freund'});say('Geschafft: '+Q[q].e);play('fertig');await wait(fast?(o.fast||900):2600);if(my!==busy)return;flying=null;const oc=chap(q),nc=chap(q+1);setQ(S.p);S.show=S.p;if(nc!==oc&&!fast)say(nc<4?'Neues Kapitel: '+CH[nc].n:status());else if(S.p>=NEED)say(status())}
-  else say(3-S.p%3===1?'Fast geschafft, noch ein Punkt!':'Er legt los! Noch '+(3-S.p%3)+' Punkte.')}
+ while(S.p<p){if(my!==busy)return;const q=Math.floor(S.p/3),c=chap(q),st=S.p%3,step=fast?Math.min(p-S.p,3-st):1;S.p+=step;S.kind=Q[q].m;S.dur=S.act=fast?.6:DAUER[S.kind];S.wob='dsw'.includes(S.kind)?1:.25;play(LAUT[S.kind]||'kicher');if(S.kind==='w')S.foe=1;vorn(S.kind);if(S.kind==='u')puff(HP[0]+95,HP[1]-50,fast?3:7,['#ff8fa3','#ffc2cc'],{h:1,up:1});
+  await wait(fast?480:S.dur*950);if(my!==busy)return;
+  if(S.p%3===0){vorn('');S.happy=fast?.8:2.2;flying=Q[q].f;S.fly=0;puff(HP[0]+150,HP[1]-10,fast?6:14,Q[q].f==='freund'?['#ff8fa3','#ffc2cc']:['#ffdf9e','#fff6d8','#ffb38a'],{up:1,h:Q[q].f==='freund'});say('Geschafft: '+Q[q].e);play('fertig');await wait(fast?(o.fast||900):2600);if(my!==busy)return;flying=null;const oc=chap(q),nc=chap(q+1);setQ(S.p);S.show=S.p;if(nc!==oc&&!fast)say(nc<4?'Neues Kapitel: '+CH[nc].n:status());else if(S.p>=NEED)say(status())}
+  else{vorn('');say(3-S.p%3===1?'Fast geschafft, noch ein Punkt!':'Er legt los! Noch '+(3-S.p%3)+' Punkte.')}}
  return my===busy};
 box.addEventListener('click',e=>{if(e.target.closest('.hero')){S.happy=1.6;puff(HP[0],HP[1]-90,7,['#ff8fa3','#ffc2cc'],{h:1,up:1});play('kicher')}});
 let last=0;const frame=now=>{requestAnimationFrame(frame);if(!box.isConnected)return;const dt=Math.min(.05,(now-last)/1000||.016),t=now/1000;last=now;
  S.show+=(S.p-S.show)*(1-Math.exp(-dt*3));S.act=Math.max(0,S.act-dt);S.happy=Math.max(0,S.happy-dt);S.wob=Math.max(0,S.wob-dt*1.4);S.foe=Math.max(0,S.foe-dt*1.6);
  const D=S.act>0,hop=S.happy>0&&!D?Math.abs(Math.sin(t*9))*13:0,br=calm?0:Math.sin(t*2.4)*.014,s=Math.sin(t*26),H=$('.hb');
- T($('.hero'),`translate(${HP[0]} ${HP[1]-hop})`);T(H,D&&S.kind==='dig'?`rotate(${7+s*2.5})`:`translate(0 ${-88*br}) scale(${1-br} ${1+br})`);
- T(H.querySelector('.ar'),D?S.kind==='dig'?`rotate(${-62+s*34} 26 38)`:`rotate(${-70+Math.sin(t*14)*36} 26 38)`:`rotate(${br*200} 26 38)`);T(H.querySelector('.al'),D&&S.kind==='dig'?`translate(26 -4) rotate(${-58-s*34} -26 38)`:`rotate(${-br*200} -26 38)`);
- if(!calm){T(H.querySelector('.tail'),`rotate(${Math.sin(t*(S.happy>0?11:1.9))*(S.happy>0?9:5)} -24 56)`);T(H.querySelector('.head'),`rotate(${Math.sin(t*1.2)*2.2} 0 30)`);T(H.querySelector('.el'),`rotate(${t%4.3<.3?Math.sin(t*40)*8:0} -50 -56)`);T(H.querySelector('.er'),`rotate(${t%5.7<.3?Math.sin(t*40)*8:0} 50 -56)`)}
- const h=H.querySelector('.happy'),op=H.querySelector('.open');if(h){h.style.display=S.happy>0&&!D?'':'none';op.style.display=S.happy>0&&!D?'none':'';T(op,!calm&&(t%3.7<.13)?'translate(0 -7) scale(1 .1)':'')}
- if(D&&S.kind==='dig'&&Math.random()<.5)puff(HP[0]+80,HP[1]+20,1,['#8a5a43','#a87a60','#6d4540'],{up:1});
+ const K=D?S.kind:'',u=D?1-S.act/S.dur:0,e=D?Math.sin(Math.min(1,u*4,(1-u)*4)*Math.PI/2):0,eng=S.env===1?.35:1,dx={s:66*eng,h:52*eng,u:74*eng,m:-14}[K]*e||0,geh=K==='c'?Math.sin(t*11):0;
+ T($('.hero'),`translate(${HP[0]+dx+(K==='c'?Math.sin(u*Math.PI*2)*26:0)} ${HP[1]-hop-(K==='m'?Math.sin(Math.min(1,u*3)*Math.PI)*30:0)-Math.abs(geh)*7})`);
+ T(H,K==='d'?`rotate(${7+s*2.5})`:K==='s'?`rotate(${(11+Math.sin(t*13)*3)*e} 0 88)`:K==='h'?`rotate(${9*e} 0 88)`:K==='u'?`rotate(${(5+Math.sin(t*6)*4)*e} 0 88)`:K==='c'?`rotate(${geh*4} 0 88)`:K==='r'?`rotate(${-5*e} 0 88)`:`translate(0 ${-88*br}) scale(${1-br} ${1+br})`);
+ const ar={d:-62+s*34,w:-70+Math.sin(t*14)*36,t:-70+Math.sin(t*14)*36,s:(-78+Math.sin(t*13)*6)*e,u:(-72+Math.sin(t*6)*8)*e,r:-128*e,c:52*e,m:-104*e,h:-30*e}[K]??br*200;
+ T(H.querySelector('.ar'),`rotate(${ar} 26 38)`);T(H.querySelector('.al'),K==='d'?`translate(26 -4) rotate(${-58-s*34} -26 38)`:K==='s'||K==='u'?`translate(${20*e} ${-3*e}) rotate(${-70*e+Math.sin(t*(K==='s'?13:6))*6} -26 38)`:K==='c'?`rotate(${-52*e} -26 38)`:K==='m'?`rotate(${104*e} -26 38)`:`rotate(${-br*200} -26 38)`);
+ if(!calm){T(H.querySelector('.tail'),`rotate(${Math.sin(t*(S.happy>0?11:1.9))*(S.happy>0?9:5)} -24 56)`);T(H.querySelector('.head'),`rotate(${K==='h'?15*e:K==='r'?-9*e:K==='u'?10*e:Math.sin(t*1.2)*2.2} 0 30)`);T(H.querySelector('.el'),`rotate(${t%4.3<.3?Math.sin(t*40)*8:0} -50 -56)`);const oz=K==='h'?1+(.28+Math.sin(t*9)*.08)*e:1;T(H.querySelector('.er'),`translate(${50*(1-oz)} ${-56*(1-oz)}) scale(${oz}) rotate(${t%5.7<.3||K==='h'?Math.sin(t*(K==='h'?18:40))*8:0} 50 -56)`)}
+ const h=H.querySelector('.happy'),op=H.querySelector('.open');if(h){const zu=S.happy>0&&!D||'hur'.includes(K)&&K&&e>.5;h.style.display=zu?'':'none';op.style.display=zu?'none':'';T(op,K==='m'?`translate(0 ${.8*e}) scale(${1+.14*e})`:!calm&&(t%3.7<.13)?'translate(0 -7) scale(1 .1)':'')}
+ if(K==='d'&&Math.random()<.5)puff(HP[0]+80,HP[1]+20,1,['#8a5a43','#a87a60','#6d4540'],{up:1});
  const sc=$('.scroll');if(sc)T(sc,`translate(${-((S.show*26)%640)} 0)`);
- if(S.q<Q.length&&S.q>=0){const c=S.env,k=Math.max(0,Math.min(1,(S.show-S.q*3)/3)),f=Q[S.q].f,pi=$('.pi');let x=c===1?(f==='bau'||f==='fund'?322:352):430-k*26,y=c===1?290:286,z=c===1?.62:1,r=S.wob>0?Math.sin(t*34)*S.wob*9:0,o=1;if(f==='bau'){z*=.45+.55*k;o=.45+.55*k}if(f==='weg')r+=k*16;if(f==='freund'&&!calm)y-=Math.abs(Math.sin(t*3))*5;
+ if(S.q<Q.length&&S.q>=0){const c=S.env,k=Math.max(0,Math.min(1,(S.show-S.q*3)/3)),f=Q[S.q].f,pi=$('.pi');let x=c===1?(f==='bau'||f==='fund'?322:352):430-k*26,y=c===1?290:286,z=c===1?.62:1,r=S.wob>0?Math.sin(t*34)*S.wob*9:0,o=1;if(f==='bau'){z*=.62+.38*k;o=.62+.38*k}if(f==='weg')r+=k*16;if(f==='freund'&&!calm)y-=Math.abs(Math.sin(t*3))*5;
+  if(K==='s')x+=30*eng*e+Math.sin(t*13)*3*e;if(K==='u')x-=26*eng*e;
+  if(K==='r'){x+=(HP[0]+50-x)*e;y+=(HP[1]+22-Math.sin(u*Math.PI)*10-y)*e;z*=1-.4*e;r=-24*e}
+  if(K==='c'){x+=(HP[0]+Math.sin(u*Math.PI*2)*26-x)*e;y+=(HP[1]+60-Math.abs(geh)*7-y)*e;z*=1-(S.env===1?.05:.38)*e;r=geh*5*e}
   if(flying){S.fly=Math.min(1,S.fly+dt*1.5);if(flying==='weg'){x+=S.fly*170;r+=S.fly*200;o=1-S.fly}else if(flying==='fund'){x+=(HP[0]+6-x)*S.fly;y+=(HP[1]-170-y)*S.fly}else if(flying==='freund')y-=Math.abs(Math.sin(t*8))*16;else z*=1+Math.sin(S.fly*Math.PI)*.14}
   T($('.prop'),`translate(${x} ${y}) rotate(${r}) scale(${z})`);$('.prop').setAttribute('opacity',Math.max(0,o))}
  if(S.env===1)T($('.foe'),`translate(${450+Math.sin(t*50)*S.foe*7} ${HP[1]-(S.happy>0?Math.abs(Math.sin(t*7))*8:0)}) rotate(${S.foe*9+(calm?0:Math.sin(t*1.7)*2)} 0 80)`);
