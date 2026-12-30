@@ -13,3 +13,5 @@ Ton: lieb und niedlich, nie verletzend, niemand verliert Fortschritt.
 Neue Quests kommen in `spiel.js`, die Rechnung dort muss zu `private.coins` in der Datenbank passen.
 
 Beim Veröffentlichen die Versionsnummer `?v=` der Skripte in index.html erhöhen, damit Handys keine alten und neuen Dateien mischen.
+
+Serie: Tagessterne am Stück ab 1.1., ein Joker je Monat, Vortag nachtragbar, Pausentage (Tabelle pauses) zählen nicht. Nur für einen selbst sichtbar.
