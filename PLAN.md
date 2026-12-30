@@ -19,3 +19,5 @@ Serie: Tagessterne am Stück ab 1.1., ein Joker je Monat, Vortag nachtragbar, Pa
 Gruppe: Karte (weg.js) zeigt jeden auf seiner Quest in Level 1, darunter Rangliste gesamt oder Woche, ohne Belohnung. Für Level 2 braucht es eine neue Karte (Haus von innen).
 
 Tunnel: vier Schichten (ERDE/LAGE in spiel.js), zufällige Besucher (GAST) und Reaktionen beim Antippen (TIPP). Reine Optik, ohne Einfluss auf Punkte.
+
+Abhaken: Monat und Etappe ab dem 20., Halbjahr ab 1.6. bzw. 1.12. Die Regel steht doppelt: fruehstens() in app.js und private.tick_fill in der Datenbank.
