@@ -15,3 +15,5 @@ Neue Quests kommen in `spiel.js`, die Rechnung dort muss zu `private.coins` in d
 Beim Veröffentlichen die Versionsnummer `?v=` der Skripte in index.html erhöhen, damit Handys keine alten und neuen Dateien mischen.
 
 Serie: Tagessterne am Stück ab 1.1., ein Joker je Monat, Vortag nachtragbar, Pausentage (Tabelle pauses) zählen nicht. Nur für einen selbst sichtbar.
+
+Gruppe: Karte (weg.js) zeigt jeden auf seiner Quest in Level 1, darunter Rangliste gesamt oder Woche, ohne Belohnung. Für Level 2 braucht es eine neue Karte (Haus von innen).
