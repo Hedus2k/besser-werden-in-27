@@ -1,0 +1,22 @@
+// Silvester-Countdown: eigener Waschbär mit Partyhut und Tröte
+const Party=(()=>{
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,C=['#ffcb2e','#ff6b81','#6fdbe6','#c79cff','#9be38a'],r=(i,k)=>((Math.sin(i*12.9+k*78.2)*43758.5)%1+1)%1;
+const HUT='<g transform="translate(6 -84) rotate(9)"><path d="M-34 6L0-74 34 6Q0 20-34 6z" fill="#d8344f"/><path d="M-26-13Q0-3 26-13L18-31Q0-23-18-32z" fill="#ffcb2e"/><path d="M-11-49Q0-44 11-49L5-63Q0-61-5-63z" fill="#2fa6a0"/><path d="M-33 6Q0 20 33 6" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-dasharray="1 11" fill="none"/><g fill="#fff"><circle cy="-76" r="12"/><circle cx="-9" cy="-82" r="7"/><circle cx="9" cy="-82" r="7"/><circle cy="-88" r="7"/></g></g>';
+// u=0 aufgerollt, u=1 ausgerollt: gerades Stück plus Spirale am Ende
+const rolle=u=>{const L=14+u*92,R=19-u*11,p=['M20 22L'+(20+L).toFixed(1)+' '+(22-L*.02).toFixed(1)],x=20+L,y=22-L*.02+R,n=26,w=(1.55-u*.5)*Math.PI*2;for(let i=1;i<=n;i++){const a=-Math.PI/2+w*i/n,q=R*(1-.62*i/n);p.push('L'+(x+Math.cos(a)*q).toFixed(1)+' '+(y+Math.sin(a)*q).toFixed(1))}const d=p.join('');return`<path d="${d}" stroke="#ffcb2e"/><path d="${d}" stroke="#d8344f" stroke-dasharray="12 12"/>`};
+const raum=(x,y,g,c,n,v)=>`<g transform="translate(${x} ${y})"><g class="pf" style="animation-delay:${v}s" stroke="${c}" stroke-width="3" stroke-linecap="round">${Array.from({length:n},(_,i)=>{const a=i/n*Math.PI*2,X=Math.cos(a),Y=Math.sin(a);return`<path d="M${(X*g*.35).toFixed(1)} ${(Y*g*.35).toFixed(1)}L${(X*g).toFixed(1)} ${(Y*g).toFixed(1)}"/><circle cx="${(X*g*1.18).toFixed(1)}" cy="${(Y*g*1.18).toFixed(1)}" r="2.200" fill="${c}" stroke="none"/>`}).join('')}</g></g>`;
+const zwei=n=>String(n).padStart(2,'0');
+const teile=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return[Math.floor(s/3600),Math.floor(s/60)%60,s%60].map(zwei)};
+const html=(look,ms,fuss)=>`<main class="party"><svg viewBox="0 0 390 450" class="pbild"><g fill="#fff">${Array.from({length:40},(_,i)=>`<circle cx="${(r(i,5)*390).toFixed(0)}" cy="${(r(i,6)*370).toFixed(0)}" r="${(.8+r(i,7)*1.3).toFixed(1)}" opacity=".8"/>`).join('')}</g>${raum(78,88,46,C[0],14,0)}${raum(318,66,38,C[1],12,-1.1)}${raum(338,186,26,C[2],10,-2.1)}${raum(40,214,24,C[3],10,-1.7)}
+ <g>${Array.from({length:30},(_,i)=>`<g transform="translate(${(r(i,1)*390).toFixed(0)} ${calm?(r(i,2)*420).toFixed(0):-20})"><rect class="pk" width="7" height="12" rx="2" fill="${C[i%5]}" style="animation-delay:-${(r(i,2)*9).toFixed(1)}s;animation-duration:${(7+r(i,3)*4).toFixed(1)}s"/></g>`).join('')}</g>
+ <ellipse cx="180" cy="430" rx="112" ry="14" fill="#120f33" opacity=".5"/><g transform="translate(180 310) scale(1.22)"><g class="pw2">${WB.draw(look)}<g transform="translate(4 7) rotate(-9)"><g class="pr" fill="none" stroke-width="13">${rolle(calm?.6:0)}</g><rect x="-4" y="16" width="27" height="12" rx="6" fill="#2fa6a0"/></g>${HUT}</g></g></svg>
+ <h1>Gleich geht’s los!</h1><div class="pz" role="timer" aria-label="Zeit bis Mitternacht">${teile(ms).map((z,i)=>`<div><b>${z}</b><span>${['Stunden','Minuten','Sekunden'][i]}</span></div>`).join('')}</div><p class="ps">Ein gesundes neues Jahr euch allen!</p>${fuss}</main>`;
+let uhr,bild,los=0;
+const stop=()=>{clearInterval(uhr);cancelAnimationFrame(bild)};
+const troet=()=>{if(performance.now()-los>1500)los=performance.now();Spiel.play('troete')};
+const start=(ziel,fertig)=>{stop();const box=document.querySelector('.party');if(!box)return;const Z=[...box.querySelectorAll('.pz b')],R=box.querySelector('.pr'),W=box.querySelector('.pw2'),b0=performance.now();let naechst=b0+1200,alt=-1;
+ const zeig=()=>{const m=ziel-Date.now();teile(m).forEach((z,i)=>{if(Z[i].textContent!==z)Z[i].textContent=z});if(m<=0){clearInterval(uhr);fertig()}};zeig();uhr=setInterval(zeig,200);
+ const lid=box.querySelector('.open');W.style.cursor='pointer';W.addEventListener('click',troet);
+ if(calm)return;const f=t=>{if(!box.isConnected)return;if(t>naechst){los=t;naechst=t+4200+Math.random()*2600}const v=(t-los)/1400,u=los&&v<1?Math.sin(Math.min(1,v*5,(1-v)*2.6)*Math.PI/2):0,z=u?u+Math.sin(t*.06)*.025*u:0;if(z!==alt){R.innerHTML=rolle(Math.max(0,z));alt=z}
+  const s=(t-b0)/1000;W.setAttribute('transform',`translate(0 ${(-Math.abs(Math.sin(s*2.4))*5-u*5).toFixed(2)}) rotate(${(Math.sin(s*2.4)*2.5-u*3).toFixed(2)} 0 88)`);lid?.setAttribute('transform',s%3.9<.13?'translate(0 -7) scale(1 .1)':'');bild=requestAnimationFrame(f)};bild=requestAnimationFrame(f)};
+return{html,start,stop}})();
