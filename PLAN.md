@@ -25,3 +25,5 @@ Abhaken: Monat und Etappe ab dem 20., Halbjahr ab 1.6. bzw. 1.12. Die Regel steh
 Journal: Tabellen habits und habit_days, nur für einen selbst lesbar, ohne Punkte, 7 Tage nachtragbar, höchstens 10 Gewohnheiten.
 
 Silvester: party.js zeigt bis 1.1.2027, 0 Uhr den Countdown. Die Datenbankfunktion start_in entscheidet, wer gesperrt ist. Waschbär und Einladungscode neuer Leute liegen bis zum Beitritt in den Kontodaten (user_metadata). Danach kann alles davon raus.
+
+Zurück: zurueck.js legt für jede offene Ebene einen Eintrag in den Browserverlauf. Welche Ebenen es gibt, steht in ebenen() in app.js. Neue Unterseiten und Formulare dort eintragen, sonst überspringt die Zurück-Taste sie.
