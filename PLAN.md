@@ -31,3 +31,5 @@ Zurück: zurueck.js legt für jede offene Ebene einen Eintrag in den Browserverl
 Ziele mitzählen: goals.times (1 = einfacher Haken) und goals.unit, Zwischenstände in goal_counts. Die App ruft nur zaehlen() auf, die Datenbank setzt den Haken selbst, wenn alles voll ist. Monat und Halbjahr: Punkte trotzdem erst ab dem frühesten Tag. Außerhalb vom 1. bis 3. darf man nur von 1 auf eine Anzahl wechseln (private.set_times).
 Steht eine Zahl im Zieltitel (errate() in app.js), wird das Ziel beim Speichern von selbst zum Mitzählen.
 goals.times ist die Zahl der Klicks, goals.step der Wert pro Klick (500 € = 50 x 10).
+
+Trainingsfiguren: figuren.js zeichnet auf den Gelenkpunkten aus Training.E den eigenen Waschbären (bar) und den Muskel-Trainer (muskel). Neue Übungen brauchen dort einen Eintrag in MUS (welche Muskeln leuchten).
