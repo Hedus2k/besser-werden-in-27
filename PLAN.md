@@ -29,3 +29,4 @@ Silvester: party.js zeigt bis 1.1.2027, 0 Uhr den Countdown. Die Datenbankfunkti
 Zurück: zurueck.js legt für jede offene Ebene einen Eintrag in den Browserverlauf. Welche Ebenen es gibt, steht in ebenen() in app.js. Neue Unterseiten und Formulare dort eintragen, sonst überspringt die Zurück-Taste sie.
 
 Ziele mitzählen: goals.times (1 = einfacher Haken) und goals.unit, Zwischenstände in goal_counts. Die App ruft nur zaehlen() auf, die Datenbank setzt den Haken selbst, wenn alles voll ist. Monat und Halbjahr: Punkte trotzdem erst ab dem frühesten Tag. Außerhalb vom 1. bis 3. darf man nur von 1 auf eine Anzahl wechseln (private.set_times).
+Steht eine Zahl im Zieltitel (errate() in app.js), wird das Ziel beim Speichern von selbst zum Mitzählen.
