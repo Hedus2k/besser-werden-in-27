@@ -36,3 +36,4 @@ Trainingsfiguren: figuren.js zeichnet auf den Gelenkpunkten aus Training.E den e
 
 Krafttraining: kraft.js enthält Übungen mit Hantel (h…) und Band (b…), die Pläne und Stufen. Der Ablauf mit Sätzen steht in kraftplayer() in app.js. Jeder Satz wird sofort in kraft_saetze gespeichert, nur für einen selbst lesbar.
 Erste Woche: Das Wochenziel läuft einmalig bis So 10.1.2027, danach immer Mo bis So. Steht doppelt: NEUSTART in app.js und private.period. Rangliste und Sterne nehmen die echte Kalenderwoche (montag()).
+Münzen: Start 10, Tagesstern 3, Wochenziel 5, Monatsziel 10, nach dem Level jeder Punkt eine. Steht doppelt: journey() in spiel.js und private.coins.

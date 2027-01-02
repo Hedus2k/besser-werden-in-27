@@ -132,10 +132,10 @@ schluessel:'<g stroke="#ffc83d" stroke-width="12" fill="none" stroke-linecap="ro
 const TREASURE=[['Glitzermurmel','#6fb7e8'],['Goldknopf','#ffc83d'],['Blaue Feder','#5b8fe0'],['Rosa Muschel','#f6a5b8'],['Grünes Glasstück','#6cc08a'],['Alte Münze','#d9a045'],['Roter Kronkorken','#e0475a'],['Mondstein','#d9d6f0'],['Bernstein','#e08f2e'],['Kleeblatt','#5fb56b'],['Perle','#fff3e2'],['Kupferglöckchen','#c9764a'],['Sternenstaub','#c79be8']];
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const monday=s=>{const d=new Date(s+'T12:00');d.setDate(d.getDate()-(d.getDay()+6)%7);return iso(d)};
-// days: [[Datum, Punkte, Tagesziele], ...] aufsteigend; dieselbe Rechnung wie private.coins in der Datenbank
+// days: [[Datum, Punkte, Tagesziele, Wochenziel, Monatsziel], ...] aufsteigend; dieselbe Rechnung wie private.coins in der Datenbank
 const journey=days=>{let lvl=1,pr=0,coins=10,total=0;const done=[],stars=[],reach=[],wk={};
- for(const[day,p,c]of days||[]){const y=+day.slice(0,4),q=Math.max(1,(y-2027)*4+Math.ceil(+day.slice(5,7)/3));total+=p;let rest=p;
-  if(c>=3){coins+=2;stars.push(day);const m=monday(day);wk[m]=(wk[m]||0)+1}
+ for(const[day,p,c,w,mo]of days||[]){const y=+day.slice(0,4),q=Math.max(1,(y-2027)*4+Math.ceil(+day.slice(5,7)/3));total+=p;let rest=p;
+  coins+=5*(w||0)+10*(mo||0);if(c>=3){coins+=3;stars.push(day);const m=monday(day);wk[m]=(wk[m]||0)+1}
   while(rest>0){if(pr>=NEED){if(lvl<q){lvl++;pr=0}else{coins+=rest;break}}const t=Math.min(rest,NEED-pr);for(let i=Math.floor(pr/3)+1;i*3<=pr+t;i++)if(lvl===1)done.push({i:i-1,day});pr+=t;rest-=t;if(pr>=NEED)reach.push({lvl,day})}}
  const boxes=Object.keys(wk).filter(m=>wk[m]>=5).sort();return{lvl,pr,coins,total,done,stars,boxes,reach,pts1:lvl>1?NEED:pr,week:wk}};
 const chap=q=>q>=Q.length?4:CH.findIndex(c=>q<c.a+c.c);
