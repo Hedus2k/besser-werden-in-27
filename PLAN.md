@@ -38,3 +38,4 @@ Krafttraining: kraft.js enthält Übungen mit Hantel (h…) und Band (b…), die
 Erste Woche: Das Wochenziel läuft einmalig bis So 10.1.2027, danach immer Mo bis So. Steht doppelt: NEUSTART in app.js und private.period. Rangliste und Sterne nehmen die echte Kalenderwoche (montag()).
 Münzen: Start 10, Tagesstern 3, Wochenziel 5, Monatsziel 10, nach dem Level jeder Punkt eine. Steht doppelt: journey() in spiel.js und private.coins.
 Kleiderschrank: Reiter über r in WB.ITEMS (o Outfit, m Monat, e Einzelteil, f Farbe, v verdient), ab = Verkaufsstart, von = Original. Preise stehen doppelt: waschbaer.js und private.shop. Neue Monatsware für März bis Ende Februar zeichnen. Verdientes vergibt verdient() in der Datenbank.
+Etappen: group_stages() gibt der Gruppe die Etappentexte, außer das Halbjahresziel ist privat.
