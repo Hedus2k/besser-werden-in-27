@@ -78,4 +78,4 @@ const still=(k,i)=>`<svg class="man bar" viewBox="${Figuren.box('bar',k)}" aria-
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 // 30 Bilder pro Sekunde reichen und schonen den Akku
 let zuletzt=0;const tick=now=>{requestAnimationFrame(tick);if(now-zuletzt<30)return;zuletzt=now;const L=document.querySelectorAll('svg[data-man]');if(!L.length)return;const l=WB.clean(look());L.forEach(s=>{const r=s.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;s.querySelector('.m').innerHTML=Figuren.zeichne(s.dataset.fig,s.dataset.man,now/1000/(calm?2.500:1),l)})};requestAnimationFrame(tick);
-return{E,W,M,L,KURS,kurs,plan,dose,svg,still,set look(f){look=f}}})();
+return{E,W,M,L,KURS,kurs,plan,dose,svg,still,dazu(e,m){for(const k in e)e[k].F=e[k].f.map(p=>full(p,e[k]));Object.assign(E,e);Object.assign(M,m)},set look(f){look=f}}})();
