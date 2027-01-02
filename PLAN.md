@@ -35,3 +35,4 @@ goals.times ist die Zahl der Klicks, goals.step der Wert pro Klick (500 € = 50
 Trainingsfiguren: figuren.js zeichnet auf den Gelenkpunkten aus Training.E den eigenen Waschbären (bar) und den Muskel-Trainer (muskel). Neue Übungen brauchen dort einen Eintrag in MUS (welche Muskeln leuchten).
 
 Krafttraining: kraft.js enthält Übungen mit Hantel (h…) und Band (b…), die Pläne und Stufen. Der Ablauf mit Sätzen steht in kraftplayer() in app.js. Jeder Satz wird sofort in kraft_saetze gespeichert, nur für einen selbst lesbar.
+Erste Woche: Das Wochenziel läuft einmalig bis So 10.1.2027, danach immer Mo bis So. Steht doppelt: NEUSTART in app.js und private.period. Rangliste und Sterne nehmen die echte Kalenderwoche (montag()).
